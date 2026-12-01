@@ -1,121 +1,118 @@
-# Premarket Report: November 30, 2026
+# Premarket Report: December 1, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: the gaps are Friday's move, not this morning's.** The packet says "Scan run 2026-11-30 07:08 EST (premarket)." But for the cap-qualified names, `price` equals (or sits a tick off) `prior_close`: SNDK 85 vs 85.0, ITUB 7.68 vs 7.68, IREN 13.63 vs 13.63, VALE 10.3 vs 10.3, INTC 57.08 vs 57.08, STLA 3.895 vs 3.9. And `prev_close` matches the prices in Friday's packet (SNDK 73.56, STLA 3.655). So the gap column is Friday's close vs Wednesday's close, two sessions stitched together across the holiday. Same story on the index proxies: SPY `prev_close` 716.74 is the Wednesday number from the last two packets. Nothing here tells you what's moving premarket today.
+**Read this first: the gaps are Monday's move, not this morning's.** The packet says "Scan run 2026-12-01 07:07 EST (premarket)." But for the cap-qualified names, `price` equals (or sits a tick off) `prior_close`: SMMT 20.41 vs 20.41, WULF 11.9 vs 11.9, IREN 14.9 vs 14.9, SNDK 89.75 vs 89.75, NOK 7.905 vs 7.91, STLA 3.705 vs 3.71. And `prev_close` matches the prices in yesterday's packet (SNDK 85, IREN 13.63, STLA 3.895). So the gap column is Monday's close vs Friday's close. Same on the index proxies: SPY `prev_close` 728.86 is yesterday's `last`. Nothing here tells you what's moving premarket today.
 
-**Data gaps.** The scan logged 108 requests that failed even after retries. Yahoo was rate-limited, and Yahoo's news host was blocked outright by the network proxy, so per-ticker news is Alpaca plus RSS only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD, premarket high and premarket volume are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for POM, AIOK, AIIO, BBCI and SNDQ. `volume` and `rvol` are null for 13 of the 14 rows from Alpaca's movers list (POM is the exception).
+**Data gaps.** The scan logged 93 requests that failed even after retries. Yahoo was rate-limited, and Yahoo's news host was blocked outright by the network proxy, so per-ticker news is Alpaca plus RSS only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD, premarket high and premarket volume are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). **The econ calendar fetch failed** (429 Too Many Requests, no cache), so there's no econ data at all this run. Market cap is null for BEC, BEZ, BEX and BEG. `volume` and `rvol` are null for every pool B name and for JAGX and AGLTW.
 
 ## Summary
 
-- **The tape in one line:** Risk-on into Monday. QQQ proxy +2.66% and IWM +1.86% vs Wednesday's close, and Bloomberg has "Global Stocks Rise as AI Trade Extends Comeback." No futures numbers in the packet to size this morning's move.
-- **The catch we're watching:** CNBC: "Treasury yields mixed on final November trading day as markets await jobs data." No rate numbers in the packet, and the jobs report date isn't given. Rates are the thing that can turn an AI bounce back into a fade.
+- **The tape in one line:** Mixed Monday. QQQ proxy +1.11% and SPY +0.45%, but DIA -0.01% and IWM -0.11%. Tech carried it, nothing else did. No futures numbers in the packet for this morning.
+- **The catch we're watching:** Jobs data. Reuters: "Gold recoups losses as dollar rally pauses ahead of US jobs data." The packet doesn't give a date or time, and the econ calendar failed to load, so we can't tell you when it hits. Meanwhile MarketWatch is running "Stock-market rebounds are a trap, says strategist who warns the bull run has already peaked."
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Friday vs Wednesday (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Monday vs Friday (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **POM** +93.79% (cap null): "POMDOCTOR LIMITED Regains Compliance with Nasdaq Bid Price Requirement"
-- **AEHL** +80.67% ($59.1M, SEC-derived): "Antelope Enterprise Holdings Limited Announces $100 Million 'At-the-Market' Equity Offering Program"
-- **AIOK** -48.75% (cap null): "AI OKTO Announces Shareholder Election Results and Payment of Special Dividend"
-- **RETO** +43.46% ($237.8M, SEC-derived): "ReTo Eco-Solutions Reports First Half 2026 Financial Results"
-- **MPU** +42.74% ($248.0M, SEC-derived): "Mega Matrix Inc. Experiences Trading Halt"
-- **AIIO** +41.78% (cap null): "Neurovia AI to Showcase AI-Powered Visual Data Infrastructure Technologies at GITEX GLOBAL 2026"
-- **RIBBU** +41.41% ($672.9M, SEC-derived): "Deutsche Börse’s Acquisition of Allfunds Approved - Markets Media"
-- **BBCI** +37.56% (cap null): no headline in the packet (`catalyst_found: false`)
-- **FISN** +34.28% ($223.9M, SEC-derived): "Deep Fission Added to Russell 3000 Index"
-- **FVNNU** +32.01% ($749.0M, SEC-derived): "Deutsche Börse’s Acquisition of Allfunds Approved - Markets Media"
-- **SNDQ** -30.7% (cap null): no headline in the packet (`catalyst_found: false`)
-- **BRZL** +29.52% ($10.57B, SEC-derived, Bank of Montreal): "Regulators Close United Fidelity Bank - Markets Media"
-- **BRZD** -28.89% ($24.27B, SEC-derived, Bank of Montreal): "Regulators Close United Fidelity Bank - Markets Media"
-- **GDXD** -21.62% ($16.63B, SEC-derived, Bank of Montreal): "Regulators Close United Fidelity Bank - Markets Media"
-- **SNDK** +15.55% ($12.09B): "SanDisk Issues Strong Long-Term Forward Guidance"
-- **ITUB** +11.55% ($38.08B): "Itaú Unibanco Joins B3 and Other Financial Firms to Launch 'Open BRL' Stablecoin"
-- **STLA** +6.57% ($11.29B): "Stellantis Announces €400 Million Investment in India"
-- **IREN** +6.07% ($4.87B): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **VALE** +5.05% ($33.54B): "Vale Provides Update on FICO Railway Project Progress"
-- **INTC** +4.81% ($303.38B): "BNP Paribas Adjusts Price Target on Intel to $60 From $70"
+- **SLGL** +253.85% ($540.1M, SEC-derived): "Sol-Gel Technologies Announces Positive Top-Line Results from Pivotal Phase 3 Clinical Trial of SGT-610"
+- **WSTNU** +119.81% ($203.8M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **RETO** +116.24% ($514.3M, SEC-derived): "ReTo Eco-Solutions Reports First Half 2026 Financial Results"
+- **SMMT** +92% ($16.32B, SEC-derived): "Summit Therapeutics Announces Positive Topline Results from Phase III HARMONi-3 Trial"
+- **APUS** +80.34% ($7.8M, SEC-derived): "Apimeds Pharmaceuticals US, Inc. Reports Third Quarter 2026 Financial Results"
+- **AEI** +78.11% ($139.2M, SEC-derived): "Alset Inc. to Implement 1-for-5 Reverse Stock Split"
+- **HCAI** +54.17% ($111.0M, SEC-derived): "Huachen AI Parking Management Technology Holding Co., Ltd. Announces Closing of Public Offering"
+- **CABO** +48.79% ($17.5M, SEC-derived): "Cable One Receives NYSE Continued Listing Standards Notice"
+- **CBIO** +45.31% ($737.8M, SEC-derived): "Crescent Biopharma to Present at Investor Conferences in December"
+- **BEC** +38.25% (cap null): "Alantra Equity Research Initiates Coverage on B&C Speakers"
+- **BEZ** -37.57% (cap null): "AM Best Upgrades Credit Ratings of Beazley Subsidiaries"
+- **JAGX** -37.06% ($1.32B, SEC-derived): "Jaguar Health Receives Nasdaq Delisting Notification"
+- **BEX** +36.92% (cap null): "Benton Resources Acquires Strategic Land for Dominion Project"
+- **AGLTW** +36.77% ($963.5M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **BEG** +36.7% (cap null): no headline in the packet (`catalyst_found: false`)
+- **WULF** +10.49% ($5.97B, SEC-derived): "TeraWulf Partners with Fluidstack for AI Hosting and Joint Venture"
+- **IREN** +9.32% ($5.32B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
+- **SNDK** +5.59% ($12.77B, SEC-derived): "SanDisk Issues Strong Long-Term Forward Guidance"
+- **STLA** -4.88% ($10.74B, SEC-derived): "Stellantis Plans Additional European Factory Production Halts"
+- **NOK** +4.22% ($45.39B, SEC-derived): "Nokia, NVIDIA, and T-Mobile Deploy Physical AI Applications on 5G AI-RAN"
 
 ## Day Trading Watchlist
 
 The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RVOL > 1.5, and price already breaking above yesterday's high.
 
-No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. The cap-qualified up-gappers with real volume (SNDK, ITUB, STLA, IREN, VALE, INTC) all sit at or under their prior-day high: SNDK 85 vs 85.44, ITUB 7.68 vs 7.87, STLA 3.895 vs 3.98, IREN 13.63 vs 13.68, VALE 10.3 vs 10.55, INTC 57.08 vs 58.1. And with intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. The cap-qualified up-gappers with real volume (SMMT, WULF, IREN, SNDK, NOK) all sit under their prior-day high: SMMT 20.41 vs 20.56, WULF 11.9 vs 12.08, IREN 14.9 vs 15.64, SNDK 89.75 vs 94.49, NOK 7.905 vs 7.99. And with intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
 The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 200-day SMA, market cap >= $800M, and a real catalyst (earnings on the gap day, or news with no earnings).
 
-No names made the swing list today. Every gapper is `swing_eligible: false`. The two cap-qualified names over 8% both miss: SNDK (+15.55%) is under its prior-day high (85 vs 85.44), and ITUB (+11.55%) is under both its prior-day high (7.68 vs 7.87) and its 200-day SMA (8.24). BRZL clears the gap but it's an ETN with a Bank of Montreal market cap pinned to it, and it's under its 200-day (14.91 vs 26.0). See Skips and Traps.
+No names made the swing list today. Every gapper is `swing_eligible: false`. The three cap-qualified names over 8% all miss on the prior-day high. SMMT (+92%) is the closest: above its 200-day (20.41 vs 16.0) but a hair under its prior-day high (20.41 vs 20.56). WULF (+10.49%) and IREN (+9.32%) are under their prior-day highs and way under their 200-days (11.9 vs 17.81, 14.9 vs 41.0). See Skips and Traps.
 
 ## Market Trends of the Day
 
-The AI trade is bouncing, and the headlines are leaning bullish for the first time in a while.
+The headline mood flipped from yesterday's "AI comeback" to skeptical.
 
-Bloomberg: "Global Stocks Rise as AI Trade Extends Comeback." THV11: "World stocks advance following last week's recovery on Wall Street." Morgan Stanley's Mike Wilson says "The next phase of the bull market is about to begin," recommending "increasing exposure to quality cyclical stocks and selectively buying beneficiaries of artificial-intelligence capital expenditure." MarketWatch also profiles an AI hedge fund that says "Investors are in danger of underestimating the growth in AI, rather than its opposite."
+MarketWatch has three cautious pieces in a row: "Stock-market rebounds are a trap, says strategist who warns the bull run has already peaked," "Stocks are caught in a 'Fed put' trap. Why the S&P 500's rally may stall at 7,500," and "One bank's 'outrageous' 2027 bets include a Trump resignation, the S&P 500 falling into a bear market and a ban on human driving." Yahoo Finance: "Europe outpaces the U.S. as AI-exposed markets bear the brunt." Barron's: "Rubrik Posts Strong Earnings. Why the Stock Is Sinking." Strong prints getting sold is not a risk-on tell.
 
-Overseas is getting support too. WSJ: "Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets." Reuters: "India stocks roar back as foreign cash, earnings revive Nifty." The counterweight is Morningstar asking "Why Has the US Stock Market Gotten so Volatile?"
+Overseas: WSJ again has "Korean Stocks Surge After Multibillion-Dollar Capital Call to Stabilize Markets." Reuters: "TSX futures rise on commodity strength; investors await bank earnings." CNBC: "Oil markets face a 'dangerous gray zone': Kpler."
 
-The gapper list fits the AI-infra story. IREN's headlines: "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN" and "IREN Limited Raises Year-End AI Cloud ARR Target to Over $4 Billion." INTC has "Intel Secures First External Customer for 18A Chip Technology," next to a BNP Paribas target cut to $60 from $70. Memory flipped from last week's weak spot: SNDK +15.55% on "SanDisk Issues Strong Long-Term Forward Guidance," though its older headlines still include "SanDisk Shares Decline Amid Weak NAND Flash Price Outlook" and an insider sale. Emerging-market large caps were bid too: ITUB +11.55% and VALE +5.05%.
+Biotech was the real story in the gapper list. SMMT +92% on "Positive Topline Results from Phase III HARMONi-3 Trial," and MarketWatch ran "This biotech's stock rocketed 92% after lung-cancer drug outperforms Merck's Keytruda." That headline doesn't name the company, but the 92% matches SMMT's gap. SLGL +253.85% on its own Phase 3 win.
+
+The AI-infra names kept bouncing: WULF on the Fluidstack AI hosting JV, IREN on the Blue Owl financing, NOK on "Nokia, NVIDIA, and T-Mobile Deploy Physical AI Applications on 5G AI-RAN." That lines up with QQQ leading. But WULF also carries "Lansing Town Board Votes to Ban AI Data Centers Amid TeraWulf Project Proposal," so the story isn't all clean.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Wednesday). These read as Friday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Friday). These read as Monday's close, not this morning's futures:
 
-- SPY 728.86 (prev 716.74), +1.69%
-- DIA 507.63 (prev 501.29), +1.27%
-- QQQ 650.8 (prev 633.92), +2.66%
-- IWM 273.85 (prev 268.84), +1.86%
+- SPY 732.13 (prev 728.86), +0.45%
+- DIA 507.57 (prev 507.63), -0.01%
+- QQQ 658.03 (prev 650.8), +1.11%
+- IWM 273.55 (prev 273.85), -0.11%
 
-Tech led, small caps followed. Broad risk-on. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
+Narrow tape. Tech up, Dow flat, small caps slightly red. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
 
 Cap-qualified up-gappers vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
 
-- SNDK 85: just under its prior-day high of 85.44. The 200-day SMA of 1273.0 doesn't fit the price. Bad data, ignore it.
-- ITUB 7.68: under its prior-day high of 7.87 and its 200-day of 8.24.
-- STLA 3.895: under its prior-day high of 3.98, well under its 200-day of 6.06.
-- IREN 13.63: a hair under its prior-day high of 13.68, way under its 200-day of 41.13.
-- VALE 10.3: under its prior-day high of 10.55 and its 200-day of 14.74.
-- INTC 57.08: under its prior-day high of 58.1 and its 200-day of 87.7.
+- SMMT 20.41: under its prior-day high of 20.56, above its 200-day of 16.0. The only one above its 200-day.
+- WULF 11.9: under its prior-day high of 12.08 and its 200-day of 17.81.
+- IREN 14.9: under its prior-day high of 15.64, way under its 200-day of 41.0.
+- SNDK 89.75: under its prior-day high of 94.49. The 200-day SMA of 1270.3 doesn't fit the price. Bad data again, ignore it.
+- NOK 7.905: under its prior-day high of 7.99 and its 200-day of 10.41.
 
-Not one of them is above its 200-day SMA. This is a bounce inside downtrends, not a breakout.
-
-On volume: daily bars are Alpaca IEX, a subset of the tape, and the RVOL figures (SNDK 103.46, ITUB 18.89, STLA 21.6, INTC 15.14, IREN 14.32, VALE 11.57) look like a full session against a 20-day average. Don't read those multiples literally.
+On volume: daily bars are Alpaca IEX, a subset of the tape, and the RVOL figures (SNDK 137.56, SMMT 127.5, IREN 34.95, STLA 30.98, NOK 16.4, WULF 15.45) look like a full session against a 20-day average. Don't read those multiples literally.
 
 ## Economic Data, Rates and the Fed
 
-From `econ_calendar` (USD, high impact only):
+**The econ calendar didn't load.** The packet's `econ_calendar.note`: "Live fetch failed and no cache available: 429 Client Error: Too Many Requests for url: https://nfs.faireconomy.media/ff_calendar_thisweek.json". `today` and `tomorrow` are both empty because the fetch failed, not because nothing is scheduled. Check a calendar yourself before the open.
 
-- **Today (Monday, November 30):** nothing high-impact listed.
-- **Tomorrow (Tuesday, December 1):** nothing high-impact listed.
-
-The calendar's `note` field is empty, so no fetch problem was flagged. With no 10Y or 3M reading there's no rates read from the packet. The only rates item is the CNBC headline "Treasury yields mixed on final November trading day as markets await jobs data."
+With no 10Y or 3M reading there's no rates read either. The only macro items are headlines: Reuters "Gold recoups losses as dollar rally pauses ahead of US jobs data," and MarketWatch's "Stocks are caught in a 'Fed put' trap."
 
 ## Coming Up
 
-- **Tomorrow's events:** nothing on the USD high-impact calendar. The packet mentions jobs data ahead (CNBC) but doesn't give a date.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar.
+- **Tomorrow's events:** unknown. The econ calendar fetch failed. The packet mentions US jobs data ahead (Reuters) but gives no date.
+- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. Reuters notes Canadian investors "await bank earnings," no names or dates given.
 
 ## Skips and Traps
 
-- **The whole list, as a premise:** these are Friday's moves vs Wednesday, not this morning's gaps. Nothing here tells you what's gapping today.
-- **SNDK** +15.55%: the closest real setup. Big cap, real catalyst ("SanDisk Issues Strong Long-Term Forward Guidance"), huge volume. But it's under its prior-day high (85 vs 85.44), so it fails both bars, and the 200-day SMA field is broken. Watch it at the open for a break of 85.44, but it's not on a list today.
-- **IREN** +6.07%: strong AI financing headline, $4.87B cap, but under its prior-day high (13.63 vs 13.68) and at a third of its 200-day. Not eligible.
-- **ITUB** +11.55%: stablecoin launch headline plus two JPMorgan target adjustments with no direction given. Under its prior-day high and 200-day. Not eligible.
-- **STLA** +6.57%: new lead headline is a "€400 Million Investment in India," but the rest of the set is still bad news ("Stellantis Scales Back French Plant Operations," the Brampton plant fight, "Advanced Negotiations with Struggling Supplier"). Under its prior-day high (3.895 vs 3.98). Skip.
-- **INTC** +4.81%: mixed bag. "First External Customer for 18A" is good, but the lead headline is a target cut. Under its prior-day high. Skip.
-- **BRZL**, **BRZD**, **GDXD**: these are ETNs with Bank of Montreal's market cap ($10.57B, $24.27B, $16.63B) attached by the SEC fallback. That's the issuer, not the product. The catalyst match is a bank-closure story about a different bank. 20-day average volume of 346, 5 and 12,284. Skip.
-- **RIBBU** +41.41% and **FVNNU** +32.01%: SPAC units (Ribbon Acquisition Corp., Future Vision II Acquisition Corp.). The headlines are about Deutsche Börse and 4iG, different companies. 20-day average volume of 20 and 0. `prev_close` doesn't match `prior_close` (94.55 vs 39.0, 99.99 vs 19.9), so the gap math itself is broken. Skip.
-- **AEHL** +80.67%: $59.1M cap, and the lead headline is a "$100 Million 'At-the-Market' Equity Offering Program," with convertible notes and two reverse splits behind it. Up on a dilution story. Trap.
-- **POM** +93.79%: null cap, $3.12 price, and the headline set includes "Nasdaq Staff Delisting Determination" and "Nasdaq Deficiency Notifications." Skip.
-- **RETO** +43.46% and **MPU** +42.74%: sub-$250M caps, both with reverse splits/consolidations and trading halts in their headlines. Skip.
-- **FISN** +34.28%: $223.9M cap, below the $800M floor. Headlines are an index add and a coverage initiation. Skip.
-- **AIIO** +41.78%: null cap, headlines are conference appearances and a subsidiary plan. Skip.
-- **BBCI** and **SNDQ**: no catalyst in the packet, null cap. Skip.
-- **AIOK** -48.75%: headlines are a special cash dividend and the sale of an LPG carrier. Not a long setup.
+- **The whole list, as a premise:** these are Monday's moves vs Friday, not this morning's gaps.
+- **SMMT** +92%: the best-looking name in the packet. $16.32B cap, real Phase III catalyst, above its 200-day. But it's under its prior-day high (20.41 vs 20.56), so it fails both bars. Also in its headline set: "Bernstein Downgrades Summit Therapeutics to Underperform" and "Pomerantz LLP Investigates Securities Claims Against Summit Therapeutics Inc." (no dates in the packet, so can't tell if those are new). Watch for a break of 20.56 at the open, but it's not on a list.
+- **WULF** +10.49%: $5.97B, Fluidstack AI JV headline, but under its prior-day high and its 200-day, plus a local data-center ban headline. Not eligible.
+- **IREN** +9.32%: same Blue Owl financing headline as yesterday. Under its prior-day high (14.9 vs 15.64) and at about a third of its 200-day. Not eligible.
+- **SNDK** +5.59%: under its prior-day high (89.75 vs 94.49), and the 200-day field is broken. Skip.
+- **NOK** +4.22%: $45.39B, solid AI-RAN headlines, but under its prior-day high (7.905 vs 7.99) and its 200-day (10.41). Skip.
+- **STLA** -4.88%: down on "Stellantis Plans Additional European Factory Production Halts." Not a long.
+- **SLGL** +253.85%: real Phase 3 catalyst, but $540.1M cap is under the $800M floor and the 20-day average volume is 5,209. Skip.
+- **CBIO** +45.31%: $737.8M cap, under the floor. Headlines are conference appearances and price target changes. Skip.
+- **CABO** +48.79%: $17.5M SEC-derived cap at $3.08, and the headlines are "Cable One Receives NYSE Continued Listing Standards Notice" and "Cable One Faces Potential Bankruptcy Amid Financial Distress." Up on bad news. Trap.
+- **JAGX** -37.06%: down on "Jaguar Health Receives Nasdaq Delisting Notification," with a 1-for-25 reverse split also in the set. The $1.32B SEC-derived cap looks out of line with a stock that has a 20-day average volume of 7,159. Not a long.
+- **AEI**, **HCAI**, **APUS**: sub-$140M caps. AEI has a reverse split and a Nasdaq deficiency notice. HCAI has a public offering, a registered direct and a $200M shelf (dilution). APUS's headlines are about a subsidiary's token listing. Skip all three.
+- **RETO** +116.24%: $514.3M cap, reverse split and share consolidation headlines, multiple trading halts. `prev_close` (5.48) doesn't match `prior_close` (11.81), so the gap math itself is broken. Skip.
+- **BEC**, **BEZ**, **BEX**, **BEG**: null cap, no SEC CIK. The headlines are about B&C Speakers, Beazley/Berentzen and Benton Resources, which look like foreign-company name matches, not confirmed catalysts for these tickers. BEG has no catalyst at all. Skip.
+- **WSTNU** +119.81%: SPAC units, 20-day average volume of 5, no catalyst. Skip.
+- **AGLTW** +36.77%: a warrant with the company's $963.5M cap attached, 20-day average volume of 600, no catalyst. Skip.
 
 ## Where the Two Brains Landed
 
