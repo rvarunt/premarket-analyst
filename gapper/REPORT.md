@@ -1,119 +1,132 @@
-# Premarket Report: December 2, 2026
+# Premarket Report: December 3, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: the gaps are Tuesday's move, not this morning's.** The packet says "Scan run 2026-12-02 07:08 EST (premarket)." But for the cap-qualified names, `price` equals (or sits a tick off) `prior_close`: CIFR 6.89 vs 6.89, WULF 12.75 vs 12.75, MRVL 153.75 vs 153.75, IREN 15.795 vs 15.79, INTC 62.515 vs 62.52, SNDK 93.85 vs 93.85, PCVX 50 vs 49.99. And `prev_close` matches the prices in yesterday's packet (WULF 11.9, IREN 14.9, SNDK 89.75). So the gap column is Tuesday's close vs Monday's close. Same on the index proxies: SPY `prev_close` 732.13 is yesterday's `last`. And the one headline about this morning says the opposite of the green proxies: Yahoo Finance, "US Futures Fall as Markets Assess Buffett's Reported Death, Nvidia Scrutiny and Rising AI Spending."
+**Read this first: most of the gaps are Wednesday's move, not this morning's.** The packet says "Scan run 2026-12-03 07:08 EST (premarket)." But for most names `price` equals (or sits a tick off) `prior_close`: F 11.47 vs 11.47, SNDK 89.99 vs 89.99, VGAS 3.09 vs 3.09, TWG 3.9 vs 3.89, EZGO 5.32 vs 5.27. And SNDK's `prev_close` of 93.85 is the price from yesterday's packet. So the gap column is mostly Wednesday's close vs Tuesday's close. Same on the index proxies: SPY `prev_close` 739.16 is yesterday's `last`. The one clear exception is JEM: price 31.94 vs `prior_close` 26.93, so it's printing above Wednesday's close.
 
-**Data gaps.** The scan logged 94 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so per-ticker news is Alpaca only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD, premarket high and premarket volume are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for BEX, BEG, BEZ and CBRZ. `volume` and `rvol` are null for every pool B name except JEM, and for PCVX. The econ calendar did load this time.
+**Data gaps.** The scan logged 85 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so every catalyst headline is from Alpaca news. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for VGAS, FBYDP and GIBO. `volume` and `rvol` are null for 14 of the 20 names. The econ calendar loaded.
 
 ## Summary
 
-- **The tape in one line:** Tuesday was broad green on the proxies (QQQ +1.84%, SPY +0.96%, IWM +0.73%, DIA +0.33%), but the packet's only futures headline says US futures are falling this morning on Buffett's reported death, Nvidia scrutiny and AI spending. No futures numbers in the packet.
-- **The catch we're watching:** Warren Buffett's death. MarketWatch: "Warren Buffett, the world's best-known investor and former chairman of Berkshire Hathaway, dies at 96." How the tape digests that, plus the "Nvidia Scrutiny" line, decides whether Tuesday's bounce holds.
+- **The tape in one line:** Wednesday was mixed on the proxies (DIA +0.67%, IWM +0.51%, SPY -0.04%, QQQ -0.59%), with tech lagging. Overnight is about earnings: Snowflake pops on a "blowout sales forecast," Salesforce sinks on a light guide. No futures numbers in the packet.
+- **The catch we're watching:** Whether the Salesforce selloff spreads. CNBC: "Salesforce stock sinks 10% on weak earnings and revenue forecast." MarketWatch frames it as "earnings stoke Wall Street's fears about AI growth," and Reuters has "US stock slide suggests rising investor wariness of earnings strength." Friday's jobs report is the next big macro test.
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Tuesday vs Monday (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which mostly reflects Wednesday vs Tuesday (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **CRIS** +1038.67% ($36.2M, SEC-derived): "Curis Announces 1-for-12 Reverse Stock Split"
-- **JEM** +658.38% ($369.6M, SEC-derived): "707 Cayman Holdings Limited (JEM) Subject to Volatility Trading Halt"
-- **ARAY** +54.66% ($578.0M, SEC-derived): "Accuray Completes Financing Transaction with TCW to Strengthen Balance Sheet"
-- **BNAI** +53.68% ($126.2M, SEC-derived): "Cataneo MYDAS Platform Available on Oracle Cloud Marketplace"
-- **SMX** +53.2% ($5.6M, SEC-derived): "SMX Featured in The Denver Post Opinion Piece on Recycling Transparency"
-- **RIBBU** -51.86% ($317.4M, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **ABTC** +44.67% ($482.7M, SEC-derived): "American Bitcoin Corp. Announces Transaction to Monetize Site Interests"
-- **FNUC** +37.76% ($69.9M, SEC-derived): "Frontier Nuclear Receives Nasdaq Minimum Bid Price Deficiency Notice"
-- **SLGL** +36.71% ($738.3M, SEC-derived): "Sol-Gel Technologies Announces $15 Million in Proceeds from Warrant Exercise"
-- **BEX** +35.65% (cap null): "Benton Resources Acquires Strategic Land for Dominion Project"
-- **BEG** +35.1% (cap null): no headline in the packet (`catalyst_found: false`)
-- **BEZ** -34.85% (cap null): "AM Best Upgrades Credit Ratings of Beazley Subsidiaries"
-- **CBRZ** -34.34% (cap null): no headline in the packet (`catalyst_found: false`)
-- **PCVX** -23.12% ($7.91B, SEC-derived): "Vaxcyte Announces Positive Topline Safety, Tolerability and Post-Dose 3 IgG Results from VAX-31 Infant Phase 2 Dose-Finding Study"
-- **CIFR** +8.93% ($3.14B, SEC-derived): "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties"
-- **WULF** +7.14% ($6.39B, SEC-derived): "TeraWulf Partners with Fluidstack for AI Hosting and Joint Venture"
-- **MRVL** +6.14% ($135.02B, SEC-derived): "Summit Insights Downgrades Marvell Technology to Hold"
-- **IREN** +6.01% ($5.64B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **INTC** +5.78% ($332.27B, SEC-derived): "GIGAIPC Launches New Industrial Computing Solutions Powered by Intel Core Ultra Series 3"
-- **SNDK** +4.57% ($13.35B, SEC-derived): "SanDisk Included in S&P 100 Index"
+- **EZGO** +329.03% ($30.2M, SEC-derived): "EZGO Technologies Announces Closing of US$825,000 Private Placement"
+- **VGAS** +209.37% (cap null): "Verde Clean Fuels, Inc. Announces Special Cash Dividend"
+- **RETO** +176.94% ($1.34B, SEC-derived): "ReTo Eco-Solutions Reports First Half 2026 Financial Results"
+- **TWG** +146.84% ($218.4M, SEC-derived): "Top Wealth Group Regains Compliance with Nasdaq Minimum Bid Price Requirement"
+- **JEM** +127.66% ($841.3M, SEC-derived): "707 Cayman Holdings Signs MOU with Precious Choice Global for AI Infrastructure Evaluation"
+- **BFRG** +59.07% ($63.9M, SEC-derived): "BullFrog AI Holdings Announces 1-for-10 Reverse Stock Split"
+- **SXTP** +53.94% ($17.4M, SEC-derived): "60 Degrees Pharmaceuticals Announces 1-for-7 Reverse Stock Split"
+- **NCTY** +47.85% ($14.11B, SEC-derived): "The9 Limited Reschedules Annual General Meeting to December 24, 2026"
+- **GOVX** +43.51% ($2.2M, SEC-derived): "Robert T. McNally Resigns from GeoVax Labs, Inc. Board of Directors"
+- **RIBBU** -42.91% ($181.2M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **LAES** +35.59% ($576.5M, SEC-derived): "SEALSQ Issues Assessment of Anthropic Research on Lattice-Based Cryptography"
+- **MPU** +35.33% ($320.2M, SEC-derived): "Mega Matrix Inc. Experiences Trading Halt"
+- **GENVR** +34.71% ($2.34B, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **TVGN** +28.41% ($633.2M, SEC-derived): "Purcell & Lefkowitz LLP Announces Shareholder Investigation of Tevogen Bio Holdings Inc."
+- **RMTX** +27.9% ($113.0M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **FBYDP** +27.73% (cap null): no headline in the packet (`catalyst_found: false`)
+- **GIBO** -25.6% (cap null): "GIBO Holdings Limited Subject to Volatility Trading Halt"
+- **RDNW** -23.45% ($7.6M, SEC-derived): "DA Davidson Lowers Price Target for RideNow Group"
+- **F** -6.82% ($42.75B, SEC-derived): "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk"
+- **SNDK** -4.11% ($12.80B, SEC-derived): "SanDisk Shares Decline Amid First Monthly Drop in NAND Flash Contract Prices in Nearly Two Years"
 
 ## Day Trading Watchlist
 
 The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RVOL > 1.5, and price already breaking above yesterday's high.
 
-No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. The cap-qualified up-gappers (CIFR, WULF, MRVL, IREN, INTC, SNDK) all sit under their prior-day high: CIFR 6.89 vs 7.4, WULF 12.75 vs 13.21, MRVL 153.75 vs 155.56, IREN 15.795 vs 16.82, INTC 62.515 vs 63.09, SNDK 93.85 vs 94.14. And with intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. The only up-gappers over $1B are RETO, NCTY and GENVR, and all three sit at or under their prior-day high: RETO 30.99 vs 34.96, NCTY 3.09 vs 3.12, GENVR 3.95 vs 4.14. All three also have null RVOL. The two big caps, F and SNDK, are gapping down. And with intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
-The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 200-day SMA, market cap >= $800M, and a real catalyst (earnings on the gap day, or news with no earnings).
+The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 200-day SMA, market cap >= $800M, and a real catalyst (earnings on the gap day, or news with no earnings). Before 9:30 the scanner uses the current price as a stand-in for the open.
 
-No names made the swing list today. Every gapper is `swing_eligible: false`. The only cap-qualified name over 8% is CIFR (+8.93%), and it misses twice: under its prior-day high (6.89 vs 7.4) and way under its 200-day (6.89 vs 16.67). Its lead headline is about regulatory penalties, too. See Skips and Traps.
+| Ticker | Catalyst | Trend context | Idea | Second-brain check | Conviction |
+|---|---|---|---|---|---|
+| JEM | "707 Cayman Holdings Signs MOU with Precious Choice Global for AI Infrastructure Evaluation." News, no earnings. Theme: an AI infrastructure MOU. | Price 31.94 (stand-in open) vs prior-day high 27.48: above. vs 200-day SMA 2.63: miles above. | Watch only. If it holds above 27.48 after the real open, it's a name to build a plan around. Swing management isn't built yet, so no stop, target or size. | Single-brain run. | 🔴 |
+
+**JEM is flagged suspect. 🔴 overrides the normal scoring.** Trigger fired: market cap is $841,299,600 (SEC-derived), under the $2B line. It only just clears the $800M swing floor, and that's because the price ran: yesterday's packet had it at $369.6M. Other reasons this is a watch-only name:
+
+- The catalyst is an MOU "for AI Infrastructure Evaluation," not a deal. That's about as soft as news gets.
+- The rest of the headline set is ugly: "707 Cayman Holdings Limited (JEM) Subject to Volatility Trading Halt," "707 Cayman Holdings Limited Terminates Proposed Acquisition of Crucial Innovation Inc.," and "707 Cayman Holdings Ltd. Files Form F-1/A Amendment." An F-1/A on a stock that's up this much is worth watching for a share sale. The packet doesn't say an offering is coming, so this is a flag, not a fact.
+- The gap math doesn't line up. `prev_close` is 14.03 but `prior_close` is 26.93. Against 26.93 the move is about +18.6%, not +127.66%.
+- Liquidity is thin. 20-day average volume is 32,968, and `volume` and `rvol` are null.
 
 ## Market Trends of the Day
 
-The overnight story is Buffett. MarketWatch: "Warren Buffett, the world's best-known investor and former chairman of Berkshire Hathaway, dies at 96," followed by "Why Warren Buffett's death is a pivotal moment for a stock market caught between 'gambling' and artificial intelligence" and "Remembering Warren Buffett, from the bets that made him famous to his investment plan for his wife." Yahoo Finance ties it straight to the tape: "US Futures Fall as Markets Assess Buffett's Reported Death, Nvidia Scrutiny and Rising AI Spending."
+Earnings are the story, and software is splitting. Snowflake up, Salesforce down. MarketWatch: "Snowflake's stock pops as blowout sales forecast outweighs earnings miss," with product-revenue growth accelerating "for a fourth straight quarter." On the other side, CNBC: "Salesforce stock sinks 10% on weak earnings and revenue forecast," MarketWatch: "Salesforce's stock sinks as earnings stoke Wall Street's fears about AI growth," and Nasdaq: "Salesforce Beat Earnings. Wall Street Still Isn't Buying It." So the market is rewarding forward growth and punishing a slowdown guide, even on a beat.
 
-The AI debate is still the main theme. Bull side, MarketWatch: "Is the AI trade broken? These strategists say booming cloud forecasts and 50% higher GPU prices prove otherwise." Bear side: Barron's "Marvell Stock Falls After Earnings as Details of $115 Billion Lumentum Bet Emerge," and MRVL's own set has "Summit Insights Downgrades Marvell Technology to Hold." So MRVL's +6.14% in the gap list is Tuesday's move, and the Barron's headline says it's going the other way after the print.
+Second theme: encryption and security. MarketWatch: "Cybersecurity stocks jump, bitcoin slumps, after Big Tech warns of encryption dangers," saying Anthropic, Microsoft and OpenAI warned organizations to "beef up security now." That lines up with LAES (+35.59%) and its headline "SEALSQ Issues Assessment of Anthropic Research on Lattice-Based Cryptography." LAES is a post-quantum security name, but it's $576.5M cap, so it's off both lists.
 
-Tuesday itself was an AI-infra and chip bounce: CIFR, WULF, IREN, MRVL, INTC and SNDK all up 4.5% to 9% on heavy volume. That fits QQQ leading at +1.84%. But every one of them closed under its prior-day high, and all except SNDK are under their 200-day. That's a bounce in a downtrend, not a breakout.
+The broader mood is cautious. Reuters: "US stock slide suggests rising investor wariness of earnings strength." Morningstar: "Why Has the US Stock Market Gotten so Volatile?" Energy is in the mix too, GIS Reports: "Energy markets adapt to the Hormuz shock." No oil price in the packet to go with it. Buffett coverage continues but has turned into personal-finance pieces, not market-moving news.
 
-Macro worry pieces: MarketWatch "Sticky inflation, an El Niño food shock and a yield-curve inversion: What could catch investors by surprise in 2027," and "Market Minute: Credit markets are not immune to equity volatility."
+The memory trade is cooling. SNDK's lead headline: "SanDisk Shares Decline Amid First Monthly Drop in NAND Flash Contract Prices in Nearly Two Years." That fits QQQ being the weakest proxy on Wednesday.
 
-Earnings around the edges: CNBC "Macy's posts sixth straight quarter of comparable sales growth." WSJ "Scotiabank Quarterly Earnings Rise With Fall in Credit-Loss Provision." Reuters "TSX futures rise as bank earnings lift sentiment."
+The gapper list itself is almost all micro-cap reverse-split and halt churn. Not a sector story.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Monday). These read as Tuesday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Tuesday). These read as Wednesday's close, not this morning's futures:
 
-- SPY 739.16 (prev 732.13), +0.96%
-- DIA 509.23 (prev 507.57), +0.33%
-- QQQ 670.16 (prev 658.03), +1.84%
-- IWM 275.54 (prev 273.55), +0.73%
+- SPY 738.85 (prev 739.16), -0.04%
+- DIA 512.63 (prev 509.23), +0.67%
+- QQQ 666.21 (prev 670.16), -0.59%
+- IWM 276.94 (prev 275.54), +0.51%
 
-Broad green Tuesday, tech leading. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
+Rotation day on Wednesday: Dow and small caps up, Nasdaq down. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
 
-Cap-qualified up-gappers vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
+Cap-qualified names vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
 
-- SNDK 93.85: under its prior-day high of 94.14 by 29 cents. Closest to a trigger. The 200-day SMA of 1267.64 doesn't fit the price. Bad data again, ignore it.
-- INTC 62.515: under its prior-day high of 63.09, under its 200-day of 87.84.
-- MRVL 153.75: under its prior-day high of 155.56, under its 200-day of 190.41.
-- WULF 12.75: under its prior-day high of 13.21, under its 200-day of 17.79.
-- IREN 15.795: under its prior-day high of 16.82, way under its 200-day of 40.87.
-- CIFR 6.89: under its prior-day high of 7.4, way under its 200-day of 16.67.
+- JEM 31.94: above its prior-day high of 27.48, far above its 200-day of 2.63. The only name through its prior high.
+- RETO 30.99: under its prior-day high of 34.96. 200-day of 2.03 against a 30.99 price, with 8-to-1 and 20-to-1 consolidations in the headlines. Split-distorted.
+- NCTY 3.09: under its prior-day high of 3.12, under its 200-day of 4.56.
+- GENVR 3.95: under its prior-day high of 4.14, above its 200-day of 1.92.
+- F 11.47: down 6.82%, closed well under its prior-day high of 12.31 and under its 200-day of 13.15.
+- SNDK 89.99: down 4.11%, under its prior-day high of 92.73. The 200-day SMA of 1265.13 doesn't fit the price. Bad data again, ignore it.
 
-On volume: daily bars are Alpaca IEX, a subset of the tape, and the RVOL figures (SNDK 118.95, MRVL 56.25, IREN 29.94, INTC 25.21, CIFR 22.97, WULF 15.25) look like a full session against a 20-day average. Don't read those multiples literally.
+On volume: daily bars are Alpaca IEX, a subset of the tape. The RVOL figures that did come through (TWG 3800.39, EZGO 3748.47, VGAS 1385.5, LAES 157.85, SNDK 95.81, F 38.89) look like a full session against a 20-day average. Don't read those multiples literally.
 
 ## Economic Data, Rates and the Fed
 
-The econ calendar loaded this time (USD, high impact only). It lists **nothing for today (2026-12-02) and nothing for tomorrow (2026-12-03).** No high-impact US release in the window.
+The econ calendar loaded (USD, high impact only). **Nothing for today (2026-12-03).**
 
-With 10Y and 3M both null there's no rates read from the packet. The only macro items are headlines: MarketWatch's "Sticky inflation, an El Niño food shock and a yield-curve inversion: What could catch investors by surprise in 2027," which says markets are "complacent about the extent of monetary tightening, inflation and the potential for a growth shock in 2027."
+**Tomorrow (2026-12-04) is jobs day,** all at 8:30 AM ET:
+
+- Non-Farm Employment Change: forecast 92K, previous 165K
+- Unemployment Rate: forecast 4.1%, previous 4.1%
+- Average Hourly Earnings m/m: forecast 0.3%, previous 0.4%
+
+The forecast calls for a sharp slowdown in hiring and cooler wage growth. With 10Y and 3M both null, there's no rates read from the packet to say how much of that is priced in. Expect positioning into the print today.
 
 ## Coming Up
 
-- **Tomorrow's events:** none on the calendar. The packet's econ calendar shows no high-impact USD events for 2026-12-03.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. Macy's and Scotiabank already reported (per the headlines above).
+- **Tomorrow's events:** jobs report at 8:30 AM ET. Non-Farm Employment Change (forecast 92K, previous 165K), Unemployment Rate (forecast 4.1%, previous 4.1%), Average Hourly Earnings m/m (forecast 0.3%, previous 0.4%).
+- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. Snowflake and Salesforce already reported (per the headlines above).
 
 ## Skips and Traps
 
-- **The whole list, as a premise:** these are Tuesday's moves vs Monday, not this morning's gaps. And the futures headline says this morning is red.
-- **SNDK** +4.57%: $13.35B, S&P 100 inclusion and "Strong Long-Term Forward Guidance" in the set. Closest to the day bar, 29 cents under its prior-day high (93.85 vs 94.14). Also "SanDisk Chief Accounting Officer Discloses Stock Sale in SEC Filing." 200-day field is broken. Not eligible. Watch a break of 94.14 if the open holds up.
-- **MRVL** +6.14%: Tuesday's pop, but Barron's says "Marvell Stock Falls After Earnings" and Summit Insights downgraded it to Hold. Under its prior-day high and 200-day. Skip.
-- **CIFR** +8.93%: up on "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties." Up on bad news, and under both the prior-day high and the 200-day. Trap.
-- **WULF** +7.14%: $6.39B, Fluidstack JV headline, but still carries the "Lansing Town Board Votes to Ban AI Data Centers" headline. Under its prior-day high and 200-day. Skip.
-- **IREN** +6.01%: same Blue Owl financing headline for the third day running, plus "Raises Year-End AI Cloud ARR Target to Over $4 Billion." Under its prior-day high (15.795 vs 16.82) and at well under half its 200-day. Skip.
-- **INTC** +5.78%: headlines are partner product launches, and "BNP Paribas Adjusts Price Target on Intel to $60 From $70," a cut. Under its prior-day high and 200-day. Skip.
-- **PCVX** -23.12%: down hard on "Positive Topline" Phase 2 infant data. Market didn't buy it. Not a long.
-- **SLGL** +36.71%: $738.3M cap, under the $800M floor, 20-day average volume of 6,858, and a $15M warrant exercise in the set. Skip.
-- **JEM** +658.38%: $369.6M cap, a volatility halt, a terminated acquisition, a 1-for-12 reverse split and an F-1/A amendment. RVOL 3543 on a 29,046 average. Lottery ticket. Skip.
-- **CRIS** +1038.67%: `prev_close` 0.33 vs `prior_close` 3.85, right next to "Curis Announces 1-for-12 Reverse Stock Split." The gap is a split artifact, not a move. And "Curis Receives Nasdaq Delisting Determination" is in the set. Trap.
-- **ARAY** +54.66%: 1-for-40 reverse split in the set, 200-day of 0.52 against a 4.81 price. Split-distorted data, $578.0M cap. Skip.
-- **BNAI**, **SMX**, **FNUC**, **ABTC**: sub-$500M caps. BNAI has a Nasdaq non-compliance notice. SMX ($5.6M) and FNUC ($69.9M) both have reverse splits, and FNUC has bid price and late-filing notices. ABTC ($482.7M) has a House Democrat challenging co-founder Eric Trump to testify. Skip all four.
-- **BEX**, **BEZ**: null cap, no SEC CIK. The headlines are about Benton Resources, Beazley and Berentzen, which look like foreign-company name matches, not confirmed catalysts for these tickers. Skip.
-- **BEG**, **CBRZ**: null cap, no catalyst found. Skip.
-- **RIBBU** -51.86%: SPAC units, 20-day average volume of 20, no catalyst, and `prev_close` 131.0 vs `prior_close` 39.0 means the gap math is broken. Skip.
+- **The whole list, as a premise:** most of these are Wednesday's moves vs Tuesday, not this morning's gaps. JEM is the exception.
+- **JEM** +127.66%: on the swing list by the rules, but 🔴 suspect. See the swing section.
+- **TVGN** +28.41%: up on "Purcell & Lefkowitz LLP Announces Shareholder Investigation of Tevogen Bio Holdings Inc." Up on bad news, $633.2M cap, 20-day average volume of 658. Trap.
+- **F** -6.82%: down on "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk," plus "Ford to End Vehicle Production at Cologne Niehl Plant in June 2028." Under its prior high and 200-day. Not a long.
+- **SNDK** -4.11%: NAND contract prices dropped for the first time in nearly two years. Under its prior-day high. 200-day field is broken. Not a long today.
+- **RETO** +176.94%: $1.34B cap, but `prev_close` 11.19 vs `prior_close` 31.4, next to "Announces 8-to-1 Share Consolidation," "Announces 20-to-1 Reverse Stock Split" and "Experiences Multiple Trading Halts." The gap is a split artifact. 20-day average volume of 13,734. Skip.
+- **NCTY** +47.85%: the $14.11B SEC-derived cap at a $3.09 price, with a 20-day average volume of 1,395, doesn't look right. Lead headline is a rescheduled AGM. Under its prior-day high and 200-day. Skip.
+- **GENVR** +34.71%: $2.34B cap but no catalyst found, and a 20-day average volume of 2,244. Skip.
+- **LAES** +35.59%: real theme (post-quantum security after the Big Tech encryption warning), but $576.5M cap is under both floors and it's under its prior-day high (3.01 vs 3.06). Skip for the lists.
+- **EZGO** +329.03%, **BFRG** +59.07%, **SXTP** +53.94%, **GOVX** +43.51%, **MPU** +35.33%, **GIBO** -25.6%: reverse splits or share consolidations in every one of their headline sets, so the gap math is distorted. EZGO also closed a US$825,000 private placement. MPU and GIBO have trading halts. GOVX ($2.2M) has a board resignation and an interim CEO. Skip all six.
+- **TWG** +146.84%: $218.4M cap, a 1-for-100 consolidation, and the lead headline is just regaining bid-price compliance. Skip.
+- **VGAS** +209.37%: null cap. Special cash dividend headline. 20-day average volume of 79,880. Skip.
+- **RDNW** -23.45%: $7.6M cap, DA Davidson cut its price target. Skip.
+- **RIBBU**, **RMTX**, **FBYDP**: no catalyst found. RIBBU is SPAC units with a 20-day average volume of 20. FBYDP has a null cap and a 20-day average volume of 5. RMTX's 20-day average volume is 554. Skip all three.
 
 ## Where the Two Brains Landed
 
