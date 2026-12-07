@@ -1,130 +1,122 @@
-# Premarket Report: December 4, 2026
+# Premarket Report: December 7, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: the gaps are Thursday's move, not this morning's.** The packet says "Scan run 2026-12-04 07:07 EST (premarket)." But for almost every name `price` equals (or sits a tick off) `prior_close`: IONQ 34.63 vs 34.63, SNDK 101.17 vs 101.17, INTC 63.08 vs 63.08, IBIT 29.68 vs 29.68, VSXY 69.26 vs 69.27. SNDK's `prev_close` of 89.99 is the price from yesterday's packet. So the gap column is Thursday's close vs Wednesday's close. Same on the index proxies: SPY `prev_close` 738.85 is yesterday's `last`. The only names printing meaningfully away from Thursday's close are SGLY (4.7 vs `prior_close` 4.43), LINK (4.165 vs 4.44), WQEY (11 vs 11.48) and QNTU, whose numbers don't hang together at all (see Skips).
+**Read this first: the gaps are Friday's move, not this morning's.** The packet says "Scan run 2026-12-07 07:16 EST (premarket)." But for almost every name `price` equals (or sits a tick off) `prior_close`: NVDA 138.66 vs 138.66, IONQ 30.97 vs 30.97, ORCL 97.48 vs 97.48, INTC 58.45 vs 58.45, F 11.96 vs 11.96. IONQ's `prev_close` of 34.63 and INTC's 63.08 are the prices from Friday's packet. So the gap column is Friday's close vs Thursday's close. Same on the index proxies: SPY `prev_close` 739.03 was Friday's packet `last`. The only names printing meaningfully away from `prior_close` are GOVX (8.31 vs 9.5), GENVR (4.87 vs 5.21), CBRX (32.77 vs 43.34) and WSTNU, whose numbers don't hang together (see Skips). AGXI has no daily bars at all.
 
-**Data gaps.** The scan logged 108 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news (fiscal.ai) plus RSS matches. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for QNTU, WQEY, IONX and IONZ. `volume` and `rvol` are null for 10 of the 20 names. The econ calendar loaded. The scan ran before the 8:30 jobs report, so there are no actual jobs numbers in the packet.
+**Data gaps.** The scan logged 101 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news (fiscal.ai) plus RSS matches. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for EHGO, AGXI and CBRX. `volume` and `rvol` are null for the 9 Pool B / movers names. The econ calendar loaded but came back empty for both today and tomorrow.
 
 ## Summary
 
-- **The tape in one line:** Thursday closed mixed on the proxies (QQQ +0.88%, SPY +0.03%, IWM -0.10%, DIA -0.18%). Overnight is risk-off on AI payoff worries and a crypto crash. Bloomberg: "Stocks Fall as OpenAI Report Revives Payoff Fears." No futures numbers in the packet.
-- **The catch we're watching:** The jobs report at 8:30 AM ET. Non-Farm Employment Change forecast 92K vs 165K previous. That lands on top of a tape already shaken by "US Stock Futures Fall as OpenAI Revenue Concerns and Bitcoin Sell-Off Weigh on Markets Ahead of Jobs Report."
+- **The tape in one line:** Friday was a clear risk-off day on the proxies (QQQ -2.61%, SPY -1.47%, DIA -0.73%, IWM -0.29%), led by AI and crypto names. This morning's headlines read cautious, not panicked: Reuters, "Stocks ease as caution prevails before Nvidia earnings, Fed meeting." No futures numbers in the packet.
+- **The catch we're watching:** A loaded week on the headlines: a Fed decision, Broadcom earnings, and Nvidia earnings, plus MarketWatch's "The dollar is breaking out ahead of the Fed and key inflation data." None of those dates are in the packet's econ calendar, so treat them as headline context, not scheduled times.
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Thursday vs Wednesday (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Friday vs Thursday for most names (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **CCTG** +145.95% ($142.6M, SEC-derived): "CCSC Technology International Announces 1-for-20 Reverse Stock Split"
-- **QXL** +108.5% ($92.3M, SEC-derived): "Quantum X Labs Announces Breakthrough in Quantum-Native Encryption Technology"
-- **RETO** -66.54% ($450.0M, SEC-derived): "ReTo Eco-Solutions Reports First Half 2026 Financial Results"
-- **QNTU** +56.55% (cap null): no headline in the packet (`catalyst_found: false`)
-- **WQEY** +49.46% (cap null): no headline in the packet (`catalyst_found: false`)
-- **LINK** +44.62% ($65.6M, SEC-derived): "Interlink Electronics to Participate in StoneX 15th Annual Discovery 1x1 Investor Conference"
-- **SGLY** +44.62% ($26.3M, SEC-derived): "Notice of 2026 Class Action Settlement for Singularity Future Technology Ltd. Securities"
-- **EDBL** +41.95% ($1.7M, SEC-derived): "Edible Garden to Showcase Portfolio at 2026 New York Produce Show"
-- **IONX** +40.72% (cap null): no headline in the packet (`catalyst_found: false`)
-- **IONZ** -40.66% (cap null): no headline in the packet (`catalyst_found: false`)
-- **VSXY** -28.32% ($5.53B, SEC-derived): "Victoria's Secret to Wind Down Adore Me Brand"
-- **IONQ** +20.28% ($14.98B, SEC-derived): "IonQ and C-DAC Sign Memorandum of Understanding to Advance Quantum Technologies in India"
-- **RGTI** +16.21% ($4.12B, SEC-derived): "Tradr ETFs Launches 'Triple Threat' Leveraged ETF Including Rigetti Computing"
-- **QBTS** +13.77% ($4.02B, SEC-derived): "D-Wave Quantum Inc. Enters Partnership with Sarborg"
-- **SNDK** +12.42% ($14.40B, SEC-derived): "SanDisk Stock Jumps Following CEO Defense and Analyst Boost"
-- **IBIT** -11.98% ($42.56B, SEC-derived): "OpenAI reportedly trails internal targets; Bitcoin slumps - what's moving markets - Yahoo Finance"
-- **MARA** -8.93% ($2.25B, SEC-derived): "MARA Holdings, Inc. Completes Acquisition of Long Ridge Energy and Financing"
-- **BMNR** -6.27% ($8.24B, SEC-derived): "Bitmine Executive Chairman Tom Lee Purchases Company Shares"
-- **CIFR** +4.69% ($3.36B, SEC-derived): "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties"
-- **INTC** +4.26% ($335.27B, SEC-derived): "Intel in Preliminary Talks with Tesla for Custom AI Chip Manufacturing"
+- **EHGO** +76.92% (cap null): "EShallGo Inc. Closes $1.75 Million Registered Direct Offering"
+- **JAGX** +61.52% ($1.45B, SEC-derived): "Jaguar Health Receives Nasdaq Delisting Notification"
+- **SPWR** +55.17% ($751.7M, SEC-derived): "SunPower Receives Nasdaq Deficiency Notice for Delayed Q3 2026 Filing"
+- **GSIW** +55.16% ($225.5M, SEC-derived): "Garden Stage Limited (GSIW) Executes 1-for-200 Reverse Stock Split"
+- **GOVX** +53.6% ($4.5M, SEC-derived): "GeoVax Labs Announces Pricing of Upsized $5.92 Million Underwritten Public Offering"
+- **AGXI** -41.32% (cap null): "Ace Green Recycling Announces Closing of Business Combination with Athena Technology Acquisition Corp. II"
+- **WSTNU** +39.03% ($305.3M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **CBRX** -35.85% (cap null): no headline in the packet (`catalyst_found: false`)
+- **GENVR** +29.87% ($2.89B, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **WULF** -14.37% ($5.54B, SEC-derived): "TeraWulf Partners with Fluidstack for AI Hosting and Joint Venture"
+- **IREN** -11.11% ($5.17B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
+- **IONQ** -10.57% ($13.39B, SEC-derived): "IonQ Selected for UK's ProQure National Quantum Computing Program"
+- **ORCL** -9.47% ($294.75B, SEC-derived): "Moroccan Minister Ahmed Rahhou Meets with Oracle Delegation"
+- **NVDA** -7.87% ($3.34T, SEC-derived): "US Senator Elizabeth Warren Initiates Process for Criminal Referral of NVIDIA CEO Jensen Huang"
+- **INTC** -7.34% ($310.66B, SEC-derived): "Intel in Preliminary Talks with Tesla for Custom AI Chip Manufacturing"
+- **IBIT** -7.14% ($39.52B, SEC-derived): "Fed Decision, Broadcom Earnings, Bitcoin's Losing Streak: 3 Charts To Watch This Week - Yahoo Finance"
+- **BMNR** -6.69% ($7.69B, SEC-derived): "Bitmine Immersion Technologies Reports $12.4 Billion Unrealized Loss on Ethereum Holdings"
+- **F** +5.7% ($44.58B, SEC-derived): "Law Firm Announces Investigation into Ford Motor Company"
+- **CIFR** -5.09% ($3.19B, SEC-derived): "Cipher Digital Signs 56 MW AI Hosting Agreement with Fluidstack"
+- **SOFI** -4.23% ($16.77B, SEC-derived): "Goldman Sachs Maintains SoFi Technologies With Hold Rating, Cuts Target Price to $16"
 
 ## Day Trading Watchlist
 
 The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RVOL > 1.5, and price already breaking above yesterday's high.
 
-No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. The up-gappers over $1B are IONQ, RGTI, QBTS, SNDK, CIFR and INTC, and all six sit just under their prior-day high: IONQ 34.63 vs 35.15, RGTI 12.01 vs 12.13, QBTS 10.66 vs 10.91, SNDK 101.17 vs 102.9, CIFR 7.37 vs 7.67, INTC 63.08 vs 63.91. And with intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+No names cleared the day-trading bar today. Every gapper is `day_eligible: false`. Only three up-gappers carry a cap over $1B: JAGX, GENVR and F. JAGX 8.48 and GENVR 4.87 both sit under their prior-day highs (11.24 and 5.43) and have null RVOL. F is the near miss: 11.96 vs a prior-day high of 11.98, two cents short. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
 The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 200-day SMA, market cap >= $800M, and a real catalyst (earnings on the gap day, or news with no earnings). Before 9:30 the scanner uses the current price as a stand-in for the open.
 
-No names cleared the swing bar today. Every gapper is `swing_eligible: false`. The four cap-qualified names with an 8%+ gap (IONQ, RGTI, QBTS, SNDK) all fail on the prior-day high, and IONQ, RGTI and QBTS are also under their 200-day SMA (34.63 vs 40.62, 12.01 vs 16.04, 10.66 vs 17.72). SNDK's 200-day field of 1262.63 doesn't fit a 101.17 price. Bad data, same as the last few days.
+No names cleared the swing bar today. Every gapper is `swing_eligible: false`. The two cap-qualified names with an 8%+ up-gap (JAGX, GENVR) both fail on the prior-day high, and GENVR has no catalyst. Everything else that's cap-qualified is gapping down.
 
 ## Market Trends of the Day
 
-Two stories, and they point the same way: AI payoff doubts and a crypto crash.
+Friday was an AI-and-crypto unwind, and it hit the whole stack: chips, cloud, AI hosting, and bitcoin.
 
-On AI: Bloomberg, "Stocks Fall as OpenAI Report Revives Payoff Fears: Markets Wrap." WSJ, "Asian Markets Turn Lower as Crypto Crash Revives AI Fears." MarketWatch, "Fortune 500 companies aren't driving the AI boom, JPMorgan warns. Who's actually buying is a red flag." Nvidia leadership is in the headlines too: "Nvidia's Jensen Huang is under fire and AI volatility is rising" and Reason Foundation's "Trump shouldn't be picking Nvidia's CEO." There's a counterpoint from MarketWatch: "Nvidia's stock is 'attractive,' and SK Hynix isn't headed for the collapse markets are pricing in, says early AI investor." And Anthropic "is getting fast-tracked into the Nasdaq-100 just weeks after its market debut."
+AI leadership: NVDA -7.87%, ORCL -9.47%, INTC -7.34%. The NVDA headline set is ugly: "US Senator Elizabeth Warren Initiates Process for Criminal Referral of NVIDIA CEO Jensen Huang," plus congressional testimony on chip exports. MarketWatch piles on: "Jensen Huang's Senate performance was revealing, but not because of his answers." Oracle has "Oracle Credit Risk Reaches Record High" and "Oracle Shares Decline Amid Market Concerns Over OpenAI Performance." Same OpenAI payoff worry that ran through last week. Memory is in the crosshairs too: "Micron's stock set to fall as Bernstein warns its memory-chip advantage could flip." Goldman's take is a rotation call: "Goldman Sachs says the next big AI winners won't be tech stocks. Look at these sectors instead."
 
-On crypto: the gapper list shows it. IBIT -11.98%, MARA -8.93%, BMNR -6.27%. Yahoo via Google News: "OpenAI reportedly trails internal targets; Bitcoin slumps." Peter Schiff gets a headline too: "Gold, Silver Prices Rebound Amid Bitcoin Crash." No gold or bitcoin price in the packet.
+AI hosting and miners: WULF -14.37%, IREN -11.11%, CIFR -5.09%. All three had decent-sounding deal headlines (Fluidstack hosting deals for WULF and CIFR, a $2.4B Blue Owl financing for IREN) and got sold anyway. WULF also has "Lansing Town Board Votes to Ban AI Data Centers Amid TeraWulf Project Proposal." When good news gets sold, the group is out of favor.
 
-Quantum ran on Thursday as a group: IONQ +20.28%, RGTI +16.21%, QBTS +13.77%, plus micro-cap QXL +108.5% on "Breakthrough in Quantum-Native Encryption Technology." That ties into yesterday's encryption-warning theme. Today MarketWatch pushes back: "Cybersecurity stocks rallied on encryption warnings, but these analysts warn the revenue boost won't follow." Barron's: "SentinelOne Stock Pops on Renewed Cybersecurity Fears and Solid Earnings." So the security trade is still alive, but the skeptics are out.
+Crypto: IBIT -7.14%, BMNR -6.69%. Yahoo calls out "Bitcoin's Losing Streak," and BMNR "Reports $12.4 Billion Unrealized Loss on Ethereum Holdings."
 
-Memory bounced: SNDK +12.42% on "SanDisk Stock Jumps Following CEO Defense and Analyst Boost," a day after the NAND price drop headline.
+Quantum gave back ground too: IONQ -10.57%, despite "IonQ Selected for UK's ProQure National Quantum Computing Program."
 
-Retail: VSXY -28.32% after "Victoria's Secret & Co. Reports Q3 2026 Financial Results and Updates Full-Year Guidance" and the Adore Me wind-down.
+Elsewhere: "Tesla's stock slides as SpaceX merger talks are called off" (MarketWatch, this morning). TSLA isn't in the gapper list, so no numbers on it. The dollar is "at its highest level since March 2025" per MarketWatch, but the DXY field is null.
 
-The rest of the list is micro-cap reverse-split churn. Not a sector story.
+The rest of the list is micro-cap churn: reverse splits, direct offerings, delisting notices. Not a sector story.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Wednesday). These read as Thursday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Thursday). These read as Friday's close, not this morning's futures:
 
-- SPY 739.03 (prev 738.85), +0.03%
-- DIA 511.7 (prev 512.63), -0.18%
-- QQQ 672.1 (prev 666.21), +0.88%
-- IWM 276.67 (prev 276.94), -0.10%
+- SPY 728.16 (prev 739.03), -1.47%
+- DIA 507.98 (prev 511.7), -0.73%
+- QQQ 654.57 (prev 672.1), -2.61%
+- IWM 275.88 (prev 276.67), -0.29%
 
-Thursday flipped Wednesday's rotation: Nasdaq led, Dow and small caps slipped. The overnight headlines say futures are falling, but the packet has no futures number to size that. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
+Nasdaq led the drop by a wide margin, small caps held up best. That's a tech-specific selloff, not broad liquidation. VIX, 10Y, 3M, WTI and DXY are all null, so there's no volatility, rate, oil or dollar read.
 
 Cap-qualified names vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
 
-- IONQ 34.63: under its prior-day high of 35.15, under its 200-day of 40.62.
-- RGTI 12.01: under 12.13, under its 200-day of 16.04.
-- QBTS 10.66: under 10.91, under its 200-day of 17.72.
-- SNDK 101.17: under 102.9. 200-day of 1262.63 is broken data, ignore it.
-- INTC 63.08: under 63.91, under its 200-day of 88.0.
-- CIFR 7.37: under 7.67, under its 200-day of 16.59.
-- IBIT 29.68, MARA 5.815, BMNR 13.15: all gapping down, all under their prior-day high and 200-day.
-- VSXY 69.26: down 28.32%, under its 200-day of 74.37.
+- NVDA 138.66: under its prior-day high of 141.15, under its 200-day of 201.77.
+- ORCL 97.48: under 102.45, under its 200-day of 150.94.
+- INTC 58.45: under 60.17, under its 200-day of 88.07.
+- IONQ 30.97: under 36.21, under its 200-day of 40.6.
+- WULF 11.05, IREN 14.48, CIFR 6.995: all under their prior-day highs (12.24, 15.53, 7.25) and well under their 200-days (17.74, 40.47, 16.54).
+- IBIT 27.56, BMNR 12.27, SOFI 12.92: all under their prior-day highs and 200-days.
+- F 11.96: two cents under its prior-day high of 11.98, under its 200-day of 13.13.
 
-The quantum names closed near their highs, but every one is still in a downtrend on the 200-day. That's a bounce, not a trend change, until proven otherwise.
+Every large-cap name on this list is below its 200-day. The trend on the AI complex is down.
 
-On volume: daily bars are Alpaca IEX, a subset of the tape. The RVOL figures that did come through (QXL 3475.95, SNDK 111.17, IONQ 98.45, IBIT 71.38, QBTS 63.54, RGTI 58.03, BMNR 41.89, MARA 36.24, INTC 25.75, CIFR 22.07) look like a full session against a 20-day average. Don't read those multiples literally.
+On volume: daily bars are Alpaca IEX, a subset of the tape. The RVOL figures that came through (IONQ 84.69, ORCL 53.84, IBIT 40.7, BMNR 34.45, F 33.38, INTC 30.29, SOFI 29.79, NVDA 28.29, IREN 23.73, WULF 21.54, CIFR 20.08) look like a full session against a 20-day average. Don't read those multiples literally.
 
 ## Economic Data, Rates and the Fed
 
-The econ calendar loaded (USD, high impact only). **Today (2026-12-04) is jobs day,** all at 8:30 AM ET:
+The econ calendar loaded (USD, high impact only) and is **empty for today (2026-12-07) and tomorrow (2026-12-08).** Nothing scheduled, per the packet.
 
-- Non-Farm Employment Change: forecast 92K, previous 165K
-- Unemployment Rate: forecast 4.1%, previous 4.1%
-- Average Hourly Earnings m/m: forecast 0.3%, previous 0.4%
-
-The forecast calls for hiring to slow sharply and wage growth to cool. The scan ran at 7:07 ET, before the release, so the packet has no actual figures. A soft print supports the rate-cut case. A hot one cuts against it, on a morning that's already risk-off. With 10Y and 3M both null, there's no rates read from the packet to say what's priced in.
-
-**Tomorrow (2026-12-05): nothing on the calendar.**
+The headlines say this week matters for rates: a Fed meeting ("Stocks ease as caution prevails before Nvidia earnings, Fed meeting") and "key inflation data" (MarketWatch on the dollar breakout). The packet has no dates, forecasts or prior figures for either. With 10Y and 3M both null, there's no rates read from the packet to say what's priced in.
 
 ## Coming Up
 
-- **Tomorrow's events:** none in the econ calendar for 2026-12-05.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar.
+- **Tomorrow's events:** none in the econ calendar for 2026-12-08.
+- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. Headlines mention Broadcom earnings ("What to Watch for in Broadcom Earnings as AI Jitters Pressure Shares") and Nvidia earnings this week, with no dates in the packet.
 
 ## Skips and Traps
 
-- **The whole list, as a premise:** these are Thursday's moves vs Wednesday, not this morning's gaps.
-- **CIFR** +4.69%: up, but the lead headline is "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties." Up on bad news. Under its prior-day high and well under its 200-day. Trap.
-- **IONQ** +20.28%, **RGTI** +16.21%, **QBTS** +13.77%: the real theme of the day, but all three are under their prior-day high and under their 200-day. The catalysts are soft: an MOU in India for IONQ, a leveraged-ETF launch for RGTI, a partnership with Sarborg for QBTS, and QBTS also has "Rosenblatt Lowers D-Wave Quantum Price Target to $30." Watch for a break of the prior-day highs (35.15, 12.13, 10.91), but nothing qualifies right now.
-- **SNDK** +12.42%: real catalyst ("CEO Defense and Analyst Boost"), $14.40B cap, but 101.17 is under its prior-day high of 102.9 and the 200-day field is broken. The NAND price drop headline is still in the set. Close, but not eligible.
-- **INTC** +4.26%: "Intel in Preliminary Talks with Tesla for Custom AI Chip Manufacturing." "Preliminary talks" is soft, and the same set has "BNP Paribas Adjusts Price Target on Intel to $60 From $70." Under its prior-day high and 200-day. Skip.
-- **IBIT** -11.98%, **MARA** -8.93%, **BMNR** -6.27%: crypto crash. Not longs today. MARA also "Prices $185 Million in New Debt for Power Plant Acquisition."
-- **VSXY** -28.32%: guidance update after Q3 and a brand wind-down. The packet doesn't say whether the guide was cut or raised, but the stock's answer is clear. Not a long.
-- **QXL** +108.5%: on-theme (quantum encryption) but $92.3M cap and a 20-day average volume of 35,813. Skip for the lists.
-- **SGLY** +44.62%: $26.3M cap. Lead headline is a class action settlement, and the set also has "Closes $5.0 Million Registered Direct Offering" and a 1-for-14 reverse split. Up on bad news plus dilution. Trap.
-- **CCTG** +145.95%, **RETO** -66.54%: reverse splits and share consolidations in both headline sets, so the gap math is distorted. RETO also "Experiences Multiple Trading Halts." Skip both.
-- **LINK** +44.62%: $65.6M cap, investor-conference headline, 20-day average volume of 501. The headline set also mixes in LINK Mobility, a different company. Skip.
-- **EDBL** +41.95%: $1.7M cap, produce-show headline, 20-day average volume of 380. Skip.
-- **QNTU**, **WQEY**, **IONX**, **IONZ**: no catalyst found and null market cap. QNTU's numbers don't hang together: price 83.2555, `prev_close` 53.18, but `prior_close` and prior-day high both 3.67. Treat as bad data. Skip all four.
+- **The whole list, as a premise:** these are Friday's moves vs Thursday, not this morning's gaps.
+- **F** +5.7%: the closest thing to a setup, two cents under its prior-day high with a $44.58B cap. But the headline set doesn't explain an up move. The lead is "Law Firm Announces Investigation into Ford Motor Company," followed by "Ford Recalls Over 704,000 SUVs Over Carbon Monoxide Leak Risk." Up on bad news. Under its 200-day. Trap.
+- **JAGX** +61.52%: lead headline is "Jaguar Health Receives Nasdaq Delisting Notification," and the set has a 1-for-25 reverse split and a volatility halt. Up on bad news, and the split distorts the gap math. The $1.45B SEC-derived cap sits against a 20-day average volume of 7,054, which doesn't fit. Trap.
+- **SPWR** +55.17%: "Receives Nasdaq Deficiency Notice for Delayed Q3 2026 Filing" plus "Northland Securities Downgrades SunPower to Market Perform." Up on bad news. Cap $751.7M, under the $800M swing bar anyway. Trap.
+- **EHGO** +76.92%, **GOVX** +53.6%: both lead with offerings ("Closes $1.75 Million Registered Direct Offering," "Pricing of Upsized $5.92 Million Underwritten Public Offering"). Dilution, plus a 1-for-16 reverse split in EHGO's set. GOVX cap is $4.5M. Trap on both.
+- **GSIW** +55.16%: 1-for-200 reverse split, so the gap is split math. 20-day average volume of 111. Skip.
+- **AGXI** -41.32%: de-SPAC close, cap null, no daily bars. Skip.
+- **WSTNU**, **CBRX**, **GENVR**: no catalyst found. Skip all three. WSTNU's numbers don't hang together: price 37.9, `prev_close` 27.26, but `prior_close` and prior-day high both 10.31 and a 20-day average volume of 0. GENVR is labeled "Gen Digital Inc." with a $2.89B cap but trades at 4.87 on a 2,374-share 20-day average. That looks like a rights-style instrument borrowing the parent's cap. Don't trust the cap.
+- **NVDA**, **ORCL**, **INTC**, **IONQ**: gapping down on the AI unwind, all under their 200-days. Not longs today. NVDA's criminal-referral headline is headline risk you can't size.
+- **WULF**, **IREN**, **CIFR**: down despite deal headlines. CIFR also still carries "Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties." Not longs.
+- **IBIT**, **BMNR**: crypto losing streak. Not longs.
+- **SOFI** -4.23%: "Goldman Sachs Maintains SoFi Technologies With Hold Rating, Cuts Target Price to $16." Down on a target cut. Not a long.
 
 ## Where the Two Brains Landed
 
