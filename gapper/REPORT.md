@@ -1,43 +1,43 @@
-# Premarket Report: December 10, 2026
+# Premarket Report: December 11, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: the gaps are Wednesday's move, not this morning's.** The packet says "Scan run 2026-12-10 07:07 EST (premarket)." But for the names with clean data, `price` equals (or sits a tick off) `prior_close`: MU 738.79 vs 738.79, MARA 5.51 vs 5.51, IBIT 28.37 vs 28.37, WULF 11.21 vs 11.21, CIFR 7.575 vs 7.58. SPY's `prev_close` of 724.57 was Tuesday's close in yesterday's packet. So the gap column is Wednesday's close (Fed day) vs Tuesday's close. The reads on this morning come from headlines only.
+**Read this first: the gaps are Thursday's move, not this morning's.** The packet says "Scan run 2026-12-11 07:07 EST (premarket)." But for the names with clean data, `price` equals (or sits a tick off) `prior_close`: NVDA 125.44 vs 125.44, INTC 53.25 vs 53.25, SNDK 85.45 vs 85.45, IBIT 26.75 vs 26.75, IREN 13.73 vs 13.73, NOK 7.535 vs 7.54, SOFI 12.655 vs 12.65. SPY's `prev_close` of 724.61 was Wednesday's close in yesterday's packet, and SNDK's `prev_close` of 93.44 was its price yesterday. So the gap column is Thursday's close (CPI day) vs Wednesday's close. Reads on this morning come from headlines only.
 
-**Data gaps.** The scan logged 100 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news (fiscal.ai) only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for AVXX, AGXI and MHX. `volume` and `rvol` are null for the 9 movers-sourced names. AGXI has no daily bars at all.
+**Data gaps.** The scan logged 95 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for ACOR, YSXT and JHMC. ACOR, NACB and JHMC have no daily bars. `rvol` is null for every movers-sourced name. The packet has no CPI result: the econ calendar only covers today and tomorrow, and both are empty.
 
 ## Summary
 
-- **The tape in one line:** Fed day closed flat on the big-cap proxies (SPY +0.01%, DIA +0.04%) with QQQ +0.57% and IWM +0.74% leading. Overnight: "Asian Stock Markets Rise Post-Fed as AI Gains" (WSJ) but "European shares fall after hawkish Fed as inflation test looms" (Reuters).
-- **The catch we're watching:** CPI at 8:30 AM ET, the morning after a hike. Per MarketWatch, the Fed "hiked interest rates and pointed toward two more rate increases next year." Core CPI y/y is forecast at 2.9% vs 2.6% previous. A hot print on top of that guidance is the thing that flips the day.
+- **The tape in one line:** Thursday was a rout. SPY -2.92%, DIA -3.13%, QQQ -3.27%, IWM -3.04%. Overnight it kept going: "Asian Markets Slide as Tech Selloff, Fed Concerns Weigh" (WSJ), and "Stocks Plunge, Bonds Rally as AI Concerns Mount: Markets Wrap" (Bloomberg).
+- **The catch we're watching:** whether AI credit fear keeps spreading. MarketWatch: "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so," with "Wall Street just logged its ugliest day more than a month." No scheduled high-impact data today, so the tape trades on that story alone.
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Wednesday vs Tuesday for most names (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Thursday vs Wednesday for most names (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **XHG** +146.73% ($204.96B, SEC-derived, see Skips): "XChange TEC.INC Announces Proposed $30 Million Strategic Investment for Longevity Technology Platform"
-- **AVXX** +67.47% (cap null): no headline in the packet (`catalyst_found: false`)
-- **MBX** +64.07% ($3.99B, SEC-derived): "MBX Biosciences Commences $400 Million Underwritten Public Offering of Common Stock"
-- **AGXI** -56.67% (cap null): "Ace Green Recycling Announces $32 Million PIPE Investment and Upcoming Fireside Chat"
-- **TANH** +52.23% ($165.6M, SEC-derived): "Tantech Holdings Ltd Announces Strategic Expansion into Global Live Entertainment"
-- **NUS** +42.94% ($251.2M, SEC-derived): "Nu Skin Releases 2025 Social Impact and Sustainability Reports"
-- **BNAI** +37.44% ($129.8M, SEC-derived): "Brand Engagement Network Inc. Announces Third-Quarter 2026 Earnings Conference Call"
-- **AVAV** +33.84% ($7.12B, SEC-derived): "AeroVironment Reports Q2 Fiscal 2027 Results and Updates Guidance"
-- **MHX** +32.41% (cap null): no headline in the packet (`catalyst_found: false`)
-- **MARA** +16.49% ($2.13B, SEC-derived): "Long Ridge Energy LLC Announces Third Quarter 2026 Investor Call"
-- **CIFR** +15.12% ($3.46B, SEC-derived): "Cipher Digital Signs 56 MW AI Hosting Agreement with Fluidstack"
-- **MU** +11.05% ($835.88B, SEC-derived): "RBC Capital Markets Analyst Highlights DRAM Upcycle Durability for Micron"
-- **BMNR** +7.42% ($7.84B, SEC-derived): "Bitmine Immersion Technologies Announces Partnership with OpenZeppelin"
-- **IREN** +7.31% ($5.11B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **WULF** +6.26% ($5.62B, SEC-derived): "TeraWulf Partners with Fluidstack for AI Hosting and Joint Venture"
-- **IBIT** +5.62% ($40.68B, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **AAL** +5.07% ($8.02B, SEC-derived): "Brazil Warns EU of Retaliation Over Anglo American Nickel Deal Review"
-- **RIG** +4.35% ($5.50B, SEC-derived): "REALM Acquires Enclave Place, Transocean's U.S. Headquarters"
-- **SNDK** +4.19% ($13.30B, SEC-derived): "SanDisk Director Reports Insider Share Disposal"
-- **INTC** +4.02% ($305.85B, SEC-derived): "Intel Warns of Prolonged PC Industry Downturn"
+- **ACOR** +3567.87% (cap null): no headline in the packet (`catalyst_found: false`)
+- **YSXT** +530.31% (cap null): "YSX Tech. Co., Ltd. Announces Results of October 2026 Extraordinary General Meeting"
+- **NACB** -60.00% ($275.1M, SEC-derived): "ODNB Financial Corporation Completes Merger and Rebrands as National Capital Bancorp, Inc."
+- **MEI** -57.42% ($154.6M, SEC-derived): "Methode Electronics, Inc. Reports Fiscal 2027 Second Quarter Financial Results"
+- **LOVE** -50.26% ($82.8M, SEC-derived): "The Lovesac Company Reports Third Quarter Fiscal 2027 Financial Results and Introduces Reset for Growth Plan"
+- **SPWR** +40.62% ($1.52B, SEC-derived): "SunPower Appoints Bernard Gutmann as Chief Accounting Officer"
+- **NCT** +38.20% ($176.6M, SEC-derived): "Intercont (Cayman) Limited Announces 8-for-1 Reverse Share Split"
+- **JHMC** -37.53% (cap null): no headline in the packet (`catalyst_found: false`)
+- **WHLRL** +35.72% ($267.0M, SEC-derived): "How Full Year Earnings At IntegraFin Holdings Shares Has Changed Its Investment Story - Yahoo Finance"
+- **APUS** +34.92% ($7.9M, SEC-derived): "MindWave Innovations Inc. Completes Corporate Restructuring of BlockAssure Joint Venture"
+- **VNDA** +31.50% ($339.5M, SEC-derived): "Vanda Pharmaceuticals Rejects Unsolicited Acquisition Proposal from Bausch Health"
+- **FEIM** +29.45% ($886.4M, SEC-derived): "Frequency Electronics, Inc. Announces Second Quarter of Fiscal Year 2027 Financial Results"
+- **NANO** +27.95% ($924.6M, SEC-derived): "Nanoco Group plc Announces Grant of Nil-Cost Options Under Deferred Bonus Plan"
+- **SNDK** -8.55% ($12.16B, SEC-derived): "SanDisk Corporation Presents at Barclays 24th Annual Global Technology Conference"
+- **INTC** -7.46% ($283.02B, SEC-derived): "Citigroup Adjusts Intel Price Target to $90"
+- **NOK** -5.75% ($43.27B, SEC-derived): "Nokia Collaborates with SK Telecom and NVIDIA on RAN Digital Twin Technology"
+- **IBIT** -5.71% ($38.36B, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **NVDA** -5.61% ($3.01T, SEC-derived): "NVIDIA CEO Jensen Huang Testifies Before Congress Regarding Chip Smuggling Scandal"
+- **SOFI** -4.99% ($16.42B, SEC-derived): "BofA Securities Upgrades SoFi Technologies to Neutral From Outperform"
+- **IREN** -4.02% ($4.91B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
 
 ## Day Trading Watchlist
 
@@ -45,7 +45,7 @@ The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RV
 
 No names cleared the day-trading bar today. Every gapper is `day_eligible: false`.
 
-The pattern is the same across the cap-qualified up-gappers with RVOL in the packet: they closed Wednesday just under the day's high, so `price` sits a hair below `prior_day_high`. CIFR 7.575 vs 7.58. AAL 12.115 vs 12.12. INTC 57.545 vs 57.59. WULF 11.21 vs 11.23. IREN 14.305 vs 14.34. MARA 5.51 vs 5.58. MU 738.79 vs 739.75. That's strong closes, not breakouts, and those levels are Wednesday's. MBX and AVAV have null RVOL. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+Only one up-gapper clears the $1B cap bar: SPWR. Its RVOL is null and 7.27 sits under its prior-day high of 7.32. Every other $1B+ name on the list is a down-gapper. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
@@ -53,88 +53,77 @@ The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 2
 
 No names cleared the swing bar today. Every gapper is `swing_eligible: false`.
 
-The near-miss is **MBX** +64.07% ($3.99B). It clears gap, price and cap, and 80.38 is well above its 200-day of 48.06. It fails on the prior-day high: 80.38 vs 81.39. The headline set has the real catalyst, "MBX Biosciences Reports Positive Topline 12-Week Results from Ongoing Phase 1 Trial of MBX 4291," and right behind it the dilution: "MBX Biosciences Commences $400 Million Underwritten Public Offering of Common Stock." Data pop, then a raise into it. If it opens back above 81.39, it's worth a look, knowing the offering is now overhead supply. Watch, not a pick.
+Three up-gappers clear gap, price and cap. All three fail on the prior-day high:
 
-The other 8%+ up-gappers that clear the cap bar all fail on trend:
-
-- **AVAV** +33.84%: 140.05 is under its prior-day high of 142.15 and under its 200-day of 161.52. Earnings catalyst ("AeroVironment Reports Q2 Fiscal 2027 Results and Updates Guidance").
-- **MARA** +16.49%: 5.51 vs prior-day high 5.58, 200-day 10.42.
-- **CIFR** +15.12%: 7.575 vs prior-day high 7.58, 200-day 16.41.
-- **MU** +11.05%: 738.79 vs prior-day high 739.75, 200-day 789.47.
-- **XHG** +146.73%: 7.92 vs prior-day high 10.17. Its cap figure is not believable (see Skips).
+- **FEIM** +29.45% ($886.4M): 78.63 vs prior-day high 80.66. It's above its 200-day of 63.82, so it's the closest thing to a near-miss. Earnings catalyst: "Frequency Electronics, Inc. Announces Second Quarter of Fiscal Year 2027 Financial Results," plus "Frequency Electronics Announces Approximately $12 Million in New Contract Awards Supporting Space and Defense Programs." Cap is under $2B, and the 20-day average volume is 9,582 shares. If it opens back over 80.66 it would still be a thin, sub-$2B name. Watch only.
+- **NANO** +27.95% ($924.6M): 4.12 vs prior-day high 4.45, and under its 200-day of 9.5. Three of the five headlines are about Nanoco Group, a different company.
+- **SPWR** +40.62% ($1.52B): 7.27 vs prior-day high 7.32. Up on bad news (see Skips).
 
 ## Market Trends of the Day
 
-The Fed hiked and the tape shrugged. Wednesday's proxies closed flat to green, with small caps and Nasdaq doing the work. The debate is now how many more: "One more rate hike, two or three? Wall Street economists split after Kevin Warsh's Fed press conference" (MarketWatch). There's a bear-case framing too: "Markets Trade a Fed Policy Error" (Robin J Brooks). Europe sold off on the hawkish read. Asia rallied on AI.
+Risk-off, led by AI. Thursday's proxies all fell roughly 3%, with QQQ worst at -3.27%. The headlines tie it to two things: AI financing and a Fed that just hiked. "Did the Fed just go too far in hiking rates? Cracks in AI debt and riskier credit say so" (MarketWatch). "Stocks slide as AI fears linger, boosting US bonds" (Reuters). Bonds rallied while stocks fell, per both Bloomberg and Reuters, which reads as a growth scare more than an inflation scare. The packet has no yield numbers to confirm the size of that move.
 
-AI hardware is the bullish story. "Broadcom beats on earnings and issues strong guidance as AI chip sales soar 245%" (CNBC), and MarketWatch has Broadcom expecting revenue to double, with an analyst naming SpaceX as the mystery client. Nvidia got its filing out: "Nvidia warns of stock volatility and investor lawsuits as it finally files its 10-Q." On the gapper list, memory (MU +11.05%, SNDK +4.19%) bounced.
+Nvidia is the center of it. "Nvidia has lost nearly $1 trillion in market cap since Jensen Huang's return" (MarketWatch). NVDA -5.61% on the gapper list, with "NVIDIA CEO Jensen Huang Testifies Before Congress Regarding Chip Smuggling Scandal" leading its headline set. The rest of the AI complex went with it: INTC -7.46%, SNDK -8.55%, NOK -5.75%, IREN -4.02%. Crypto too: IBIT -5.71%. Every one of those is under its 200-day SMA.
 
-AI infrastructure has a crack in it. "A $44.6 billion AI deal with Anthropic is on the line as Nvidia-backed Nscale pauses data-center construction" (MarketWatch). That matters for the AI hosting group that just ripped on the gapper list: CIFR +15.12%, IREN +7.31%, WULF +6.26%, with fresh deals behind them (CIFR and WULF both with Fluidstack, IREN with a $2.4 billion Blue Owl financing). Crypto rode along: MARA +16.49%, BMNR +7.42%, IBIT +5.62%. All of them are still far under their 200-day SMAs. This is a bounce in a downtrend, not a trend change.
+The defensive trade is getting questioned. "Investors hiding in Walmart, Apple and Costco could be walking into a recession trap, Bank of America warns," saying recession risks are "still underpriced." On the other side, Fundstrat's Tom Lee calls it a "buyers' strike" and says "history says a 95% win rate could follow."
 
-Software is the weak spot. "Is AI finally catching up to Photoshop? Adobe's weak 2027 revenue outlook sends the stock tumbling" (MarketWatch), plus "Snowflake Earnings Review: Shares Fell Despite Strong Revenue Growth, Expanding Margins" (Morningstar). Hardware up, software down is the split.
-
-Elsewhere: "Gold has plunged a third from its record high" (MarketWatch), and "Campbell's earnings beat masks ongoing CPG industry pressures." Defense had a big earnings mover in AVAV.
+Elsewhere: "GameStop's stock drops 13% after the company proposes more than doubling its share count," with proceeds possibly going to "financing a bid for eBay." Costco said it has received $489 million in tariff refunds and is using them to cut prices. Reuters' week-ahead piece says investors "seek balm in tech earnings after rocky week."
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Tuesday). These read as Wednesday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Wednesday). These read as Thursday's close, not this morning's futures:
 
-- SPY 724.61 (prev 724.57), +0.01%
-- DIA 507.58 (prev 507.39), +0.04%
-- QQQ 653.61 (prev 649.9), +0.57%
-- IWM 272.47 (prev 270.48), +0.74%
+- SPY 703.47 (prev 724.61), -2.92%
+- DIA 491.71 (prev 507.58), -3.13%
+- QQQ 632.21 (prev 653.61), -3.27%
+- IWM 264.18 (prev 272.47), -3.04%
 
-VIX, 10Y, 3M, WTI and DXY are all null, so the packet can't show how rates reacted to the hike or how CPI is being priced.
+VIX, 10Y, 3M, WTI and DXY are all null, so the packet can't show how hard volatility spiked or how far yields fell.
 
-Cap-qualified names vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
+Large-cap names vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable). All of them closed at or near Thursday's lows relative to the prior-day high:
 
-- **MBX** 80.38: 1.01 under its prior-day high of 81.39, way above its 200-day of 48.06. The only gapper above its 200-day with a real cap.
-- **CIFR** 7.575: half a cent under 7.58. Under its 200-day of 16.41. RVOL 24.22.
-- **AAL** 12.115: half a cent under 12.12. Under its 200-day of 13.34. RVOL 29.78.
-- **INTC** 57.545: under 57.59. Under its 200-day of 88.24. RVOL 24.53.
-- **MU** 738.79: under 739.75. Under its 200-day of 789.47. RVOL 63.48.
-- **SNDK** 93.44: under 94.4. Its 200-day prints as 1251.63 against a $93 stock. Don't trust that number.
-- **AVAV** 140.05: under 142.15 and under its 200-day of 161.52.
+- **NVDA** 125.44: under its prior-day high of 132.85, way under its 200-day of 200.52. RVOL 25.74.
+- **INTC** 53.25: under 56.95. Under its 200-day of 88.27. RVOL 26.73.
+- **SNDK** 85.45: under 96.29. Its 200-day prints as 1248.9 against an $85 stock. Don't trust that number.
+- **NOK** 7.535: under 7.98. Under its 200-day of 10.43. RVOL 19.23.
+- **SOFI** 12.655: under 13.52. Under its 200-day of 16.71. RVOL 29.42.
+- **IREN** 13.73: under 14.53. Under its 200-day of 39.89. RVOL 19.51.
+- **IBIT** 26.75: under 27.51. Under its 200-day of 40.4. RVOL 12.39.
 
-On volume: daily bars are Alpaca IEX, a subset of the tape. The RVOL figures that came through (SNDK 68.42, MU 63.48, MARA 39.8, BMNR 35.11) look like a full session against a 20-day average. Don't read those multiples literally.
+On volume: daily bars are Alpaca IEX, a subset of the tape. The RVOL figures that came through (SNDK 54.64, SOFI 29.42, INTC 26.73, NVDA 25.74) look like a full session against a 20-day average. Don't read those multiples literally.
 
 ## Economic Data, Rates and the Fed
 
 The econ calendar loaded (USD, high impact only).
 
-**Today (2026-12-10) at 8:30 AM ET, CPI:**
+**Today (2026-12-11):** no high-impact USD releases.
 
-- Core CPI m/m: forecast 0.2%, previous 0.3%.
-- Core CPI y/y: forecast 2.9%, previous 2.6%.
-- CPI m/m: forecast -0.1%, previous 0.4%.
-- CPI y/y: forecast 3.7%, previous 3.7%.
+**Tomorrow (2026-12-12):** no high-impact USD releases. It's a Saturday.
 
-The setup: the Fed just hiked and signaled two more next year (MarketWatch). Core y/y is expected to jump to 2.9% from 2.6% while headline m/m is expected to go negative. If core comes in at or above forecast, it backs the hawks and the "two or three more" debate leans to three. A soft core print gives the "policy error" crowd ammunition. The packet doesn't carry yields or fed funds futures, so there's no read on what's priced in.
-
-The print lands before the open, so the 10:00 AM day-trade window starts after the first reaction is already in.
-
-**Tomorrow (2026-12-11):** no high-impact USD releases in the calendar.
+Yesterday's CPI print isn't in the packet, so there's no figure to report here. What the headlines say about the Fed: MarketWatch frames the hike as possibly too far, with AI debt and riskier credit cracking. Bonds rallied on Thursday per Bloomberg and Reuters. The packet carries no yields or fed funds futures, so there's no read on what's priced in.
 
 ## Coming Up
 
-- **Tomorrow's events:** nothing high-impact on the USD calendar for 2026-12-11.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. From the headlines, Broadcom, Adobe, Snowflake, Campbell's and AeroVironment have already reported. No upcoming dates are in the packet.
+- **Tomorrow's events:** nothing high-impact on the USD calendar for 2026-12-12.
+- **Earnings:** `next_earnings_date` is null for all 20 gappers, and the packet has no market-wide earnings calendar. Reuters says investors "seek balm in tech earnings" next week but the packet names no companies or dates.
 
 ## Skips and Traps
 
-- **The whole list, as a premise:** these are Wednesday's moves vs Tuesday, not this morning's gaps.
-- **MBX** +64.07%: real Phase 1 data, but the company is already selling $400 million of stock into the pop. Under its prior-day high. Not a trap on the data itself, but the offering caps the upside near term. Watch only.
-- **MU** +11.05%: the headline set includes "RBC Cuts Price Target on Micron Technology to $1,000 From $1,500" next to "RBC Capital Markets Analyst Highlights DRAM Upcycle Durability for Micron." Under its prior-day high and its 200-day. Mixed story. Skip.
-- **INTC** +4.02%: lead headline is "Intel Warns of Prolonged PC Industry Downturn." The bullish one is "Intel in Preliminary Talks with Tesla for Custom AI Chip Manufacturing," preliminary talks only. Up with a downturn warning on top. Skip.
-- **SNDK** +4.19%: headline set is insider sales ("SanDisk Director Reports Insider Share Disposal," "SanDisk Executives Sell Shares in SEC-Reported Transactions"), a decline on a competitor launch, and a Bernstein target cut across storage. The 200-day of 1251.63 is broken data. Skip.
-- **CIFR** +15.12%: the AI hosting deal is real, but the set also has "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties." Add the Nscale pause headline and the AI hosting trade has a live risk. Way under its 200-day. Skip.
-- **WULF** +6.26%: Fluidstack deal, but "Lansing Town Board Votes to Ban AI Data Centers Amid TeraWulf Project Proposal." Under its 200-day. Skip.
-- **AAL** +5.07%: two of the five headlines are about Anglo American, a different company. The airline headlines are a recycling program, a target adjustment and "Network Adjustments and Route Cuts for 2027." Nothing explains the move. Skip.
-- **XHG** +146.73%: the packet's $204.96B cap on a $7.92 stock with a 20-day average volume of 4,382 shares is not real. There's a "1-for-20 Reverse Stock Split" in the headline set, and `prev_close` of 3.21 doesn't match `prior_close` of 8.03. Trap.
-- **TANH** +52.23%: reverse splits (1-for-50, 1-for-40), a volatility halt and a chairman resignation. $165.6M cap, 339-share 20-day average. Trap.
-- **NUS** +42.94%, **BNAI** +37.44%: sub-$300M caps and stale-looking headlines (sustainability report, dividend, earnings call notice). Nothing in the set explains the pop. Both under their 200-days. Skip.
-- **AVXX** +67.47%, **MHX** +32.41%, **IBIT** +5.62%: no catalyst found. AVXX and MHX have null caps and 20-day averages of 213 and 5 shares. Skip.
-- **AGXI** -56.67%: de-SPAC with a PIPE, no daily bars, null cap. Skip.
+- **The whole list, as a premise:** these are Thursday's moves vs Wednesday, not this morning's gaps.
+- **SPWR** +40.62%: up on bad news. The headline set has "SunPower Receives Nasdaq Deficiency Notice for Delayed Q3 2026 Filing" and "Northland Securities Downgrades SunPower to Market Perform." Its 200-day prints as 0.88 against a $7 stock and its 20-day average is 29,361 shares on a $1.52B cap. Trap.
+- **FEIM** +29.45%: real earnings catalyst, but under its prior-day high, sub-$2B cap, and a 9,582-share 20-day average. Watch only.
+- **NANO** +27.95%: most of the headline set is Nanoco Group, a different company. What's left is a Taiwan office and an insider buy of $250,647. Under its 200-day. Skip.
+- **VNDA** +31.50%: real catalyst. "Bausch Health Proposes Acquisition of Vanda Pharmaceuticals," and the company already rejected it ("Vanda Pharmaceuticals Rejects Unsolicited Acquisition Proposal from Bausch Health"). $339.5M cap, under its prior-day high of 6.07 and just under its 200-day of 5.74. Fails the cap bar. Skip.
+- **NCT** +38.20%: two reverse splits, a "$200 Million Mixed Shelf Registration" and a "$6.32 Million Public Offering." $176.6M cap, 2,708-share 20-day average. Trap.
+- **YSXT** +530.31%: null cap, an EGM proposing "Significant Capital Increase," and `prev_close` of 0.53 doesn't match `prior_close` of 3.42. 20-day average of 9,658 shares. Trap.
+- **APUS** +34.92%: $7.9M cap. Four of five headlines are about MindWave Innovations, not Apimeds. Skip.
+- **WHLRL** +35.72%: both headlines are about other companies (IntegraFin, McKesson). 20-day average volume of 0, and `prev_close` of 110.01 doesn't match `prior_close` of 85.0. Skip.
+- **ACOR** +3567.87%, **JHMC** -37.53%: no catalyst found, no daily bars, null cap. ACOR going from 0.66 to 24.24 looks like a data issue, not a move. Skip.
+- **IBIT** -5.71%: no catalyst found. Skip.
+- **NACB** -60.00%: merger and rebrand to National Capital Bancorp, no daily bars. Probably a ticker change, not a real move. Skip.
+- **MEI** -57.42%, **LOVE** -50.26%: earnings collapses, sub-$200M caps. LOVE's headline set mixes in Cannara Biotech. Skip.
+- **SOFI** -4.99%: the lead headline reads "BofA Securities Upgrades SoFi Technologies to Neutral From Outperform." Neutral from Outperform is a downgrade, so the headline's wording doesn't match its content. Add a Goldman target cut to $16. Skip.
+- **NVDA, INTC, SNDK, NOK, IREN**: down-gappers in a risk-off tape, all under their 200-days. Neither watchlist trades shorts. Skip.
 
 ## Where the Two Brains Landed
 
