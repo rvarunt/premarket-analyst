@@ -1,43 +1,43 @@
-# Premarket Report: December 14, 2026
+# Premarket Report: December 15, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: the gaps are Friday's move, not this morning's.** The packet says "Scan run 2026-12-14 07:07 EST (premarket)." But for every large-cap name, `price` equals `prior_close`: IREN 12.06, CIFR 6.62, AAL 12.91, WULF 9.25, AVGO 350.51, RIG 4.46, HBAN 12.62. And `prev_close` matches Thursday's close from the last packet: SPY 703.47, IREN 13.73. So the gap column is Friday's close vs Thursday's close. Reads on this morning come from headlines only.
+**Read this first: the gaps are Monday's move, not this morning's.** The packet says "Scan run 2026-12-15 07:06 EST (premarket)." But for the large caps, `price` equals `prior_close`: BMY 54.86, STLA 3.06, NFLX 59.38, and within half a cent for WULF (8.695 vs 8.7), INTC (51.825 vs 51.83) and IREN (11.535 vs 11.54). And `prev_close` matches Friday's close from yesterday's packet: WULF 9.25, IREN 12.06, SPY 705.35. So the gap column is Monday's close vs Friday's close. Reads on this morning come from headlines only.
 
-**Data gaps.** The scan logged 101 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). **The econ calendar failed** ("Live fetch failed and no cache available: 429 Client Error: Too Many Requests"), so there's no econ data in this report at all. Market cap is null for LITZ, SFIX, AIIO, AGXI, GMEC and GMEU. `rvol` is null for every movers-sourced name except CABO. On most of the micro-caps, `prev_close` doesn't match `prior_close` (CABO 1.47 vs 4.0, LITZ 32.15 vs 4.52, TANH 28.23 vs 37.44, AIIO 7.24 vs 10.55), so their gap numbers likely span more than one day.
+**Data gaps.** The scan logged 94 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news only. Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for RPGL, BSML, LRCU, AIOK, AGXI, USAX, USGG and PSQL. `rvol` is null for every movers-sourced name except MSAI. On most of the micro-caps, `prev_close` doesn't match `prior_close` (RPGL 20.8 vs 39.0, LRCU 14.04 vs 7.5, MSAI 2.27 vs 4.04, VOGX 11.09 vs 14.72), so their gap numbers likely span more than one day. The econ calendar did load today.
 
 ## Summary
 
-- **The tape in one line:** Friday was a split bounce after Thursday's rout. SPY +0.27%, QQQ +1.26%, DIA -0.32%, IWM -0.37%. Overnight: "Asia Stocks Set for Tight Range as AI Fears Linger" (Bloomberg) and "Global stocks rise, euro stays near 21-month low ahead of central bank meetings" (Reuters).
-- **The catch we're watching:** AI credit stress and Oracle. CNBC's "Morning Call Sheet: Oracle earnings, AI credit risks and Fed outlook" sums it up. AI hosting names (IREN, CIFR, WULF) kept bleeding Friday even as QQQ bounced. Add MarketWatch's "Big funds are backing away from U.S. stocks just ahead of a record $7.7 trillion options event."
+- **The tape in one line:** Monday was a broad selloff. SPY -1.13%, QQQ -1.32%, DIA -0.99%, IWM -0.87%. Overnight, Oracle beat: "Oracle beats on earnings and revenue" (Yahoo Finance) and "Oracle announces Strong Q2 Results, beating revenue guidance by nearly $1 billion." But Nasdaq.com asks "Oracle Just Crushed Earnings. So Why Isn't the Stock Higher?"
+- **The catch we're watching:** PPI at 8:30 ET (headline forecast -0.1%, core 0.2%) on top of a strategist pullback: "JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh's Fed clouds the outlook."
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Friday vs Thursday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Monday vs Friday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **CABO** +168.71% ($22.4M, SEC-derived): "Cable One Cleared to Proceed with MBI Acquisition"
-- **LITZ** -85.91% (cap null): no headline in the packet (`catalyst_found: false`)
-- **ZSQR** +79.64% ($159.7M, SEC-derived): "Coeptis Therapeutics Holdings, Inc. Completes Symbol Change to ZSQR"
-- **TANH** +60.47% ($281.5M, SEC-derived): "Tantech Holdings Ltd Announces Strategic Expansion into Global Live Entertainment"
-- **SFIX** +55.41% (cap null): "Stitch Fix Reports Fiscal Q1 2027 Financial Results"
-- **FISN** +51.79% ($300.4M, SEC-derived): "Deep Fission Announces Settlement Agreement with U.S. Nuclear Regulatory Commission"
-- **AIIO** +46.82% (cap null): "Neurovia AI and Dubai's RTA Sign MoU for Visual Data Management Cooperation"
-- **WSTNU** -43.03% ($89.5M, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **AUC** +37.38% ($113.6M, SEC-derived): "ATIF Holdings Limited Announces Changes in Independent Directors and Board Committee Appointments"
-- **BLIV** +37.16% ($38.9M, SEC-derived): "BeLive Holdings Reports H1 2026 Financial Results"
-- **AGXI** -36.06% (cap null): "Ace Green Recycling Announces $32 Million PIPE Investment and Upcoming Fireside Chat"
-- **GMEC** -35.28% (cap null): no headline in the packet (`catalyst_found: false`)
-- **GMEU** -34.93% (cap null): no headline in the packet (`catalyst_found: false`)
-- **IREN** -12.16% ($4.31B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **CIFR** -10.42% ($3.02B, SEC-derived): "Clear Street Maintains Buy Rating on Cipher Digital"
-- **AAL** +9.31% ($8.55B, SEC-derived): "Flamengo Player Gonzalo Plata Files Lawsuit Against American Airlines"
-- **WULF** -9.31% ($4.64B, SEC-derived): "Kentucky Regulators Suspend TeraWulf Subsidiary's Power Expansion Agreement"
-- **AVGO** +8.63% ($1.67T, SEC-derived): "Broadcom-Backed Venture Plans Glass Substrate Pilot Line in Singapore"
-- **RIG** -6.89% ($4.98B, SEC-derived): "REALM Acquires Enclave Place, Transocean's U.S. Headquarters"
-- **HBAN** -6.79% ($25.43B, SEC-derived): "Huntington Bancshares Issues Statement Regarding Cybersecurity Incident"
+- **RPGL** +98.68% (cap null): "Republic Power Group Limited Receives NASDAQ Notice Regarding Late Filing of Form 20-F"
+- **MSAI** +79.30% ($9.0M, SEC-derived): "MultiSensor AI Appoints Jamie Teuscher as Vice President of Finance"
+- **BSML** -55.75% (cap null): no headline in the packet (`catalyst_found: false`)
+- **LRCU** -51.99% (cap null): no headline in the packet (`catalyst_found: false`)
+- **BVC** +38.37% ($57.5M, SEC-derived): "BitVentures Limited Files Annual Report on Form 20-F"
+- **AIOK** +38.09% (cap null): "AI OKTO Corp. Reports Financial Results for Predecessor LPG Carrier Business"
+- **AGXI** -33.30% (cap null): "Ace Green Holdings Announces Board of Directors Following Nasdaq Listing"
+- **VOGX** +32.64% ($218.5M, SEC-derived): "Cantor Fitzgerald Initiates Coverage on Vogenx With Overweight Rating"
+- **LIVE** +31.96% ($19.5M, SEC-derived): "Live Ventures Incorporated Announces Fiscal Year 2026 Financial Results"
+- **DGNX** -31.82% ($218.5M, SEC-derived): "Diginex Limited Announces 10-for-1 Share Consolidation"
+- **USAX** -30.80% (cap null): no headline in the packet (`catalyst_found: false`)
+- **USGG** -30.46% (cap null): no headline in the packet (`catalyst_found: false`)
+- **PSQL** +29.73% (cap null): "Pasqal Expands Access to Its Neutral-Atom Quantum Computers Through qBraid's Platform"
+- **BRVE** +24.45% ($3.08B, SEC-derived): "Canaccord Genuity Initiates Braveheart Bio at Buy With $35 Price Target"
+- **BMY** -8.43% ($112.14B, SEC-derived): "Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary Endpoint"
+- **STLA** -8.38% ($8.87B, SEC-derived): "Stellantis Announces North American Production Suspensions for Q1 2027"
+- **WULF** -6.00% ($4.36B, SEC-derived): "TeraWulf Subsidiary Plans $5.25 Billion Senior Secured Notes Offering"
+- **INTC** -5.13% ($275.45B, SEC-derived): "Intel Partners with Toray Engineering for Chip-Packaging Technology"
+- **IREN** -4.35% ($4.12B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
+- **NFLX** -4.06% ($243.83B, SEC-derived): "Netflix Announces Date for Fourth Quarter 2026 Financial Results"
 
 ## Day Trading Watchlist
 
@@ -45,7 +45,7 @@ The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RV
 
 No names cleared the day-trading bar today. Every gapper is `day_eligible: false`.
 
-Only two up-gappers clear the $1B cap bar: AAL and AVGO. Both have RVOL well over 1.5 (AAL 35.29, AVGO 58.27) but both sit under their prior-day highs: AAL 12.91 vs 13.06, AVGO 350.51 vs 353.16. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+Only one up-gapper clears the $1B cap bar: BRVE ($3.08B). It fails twice. `rvol` is null, and 34.26 sits under its prior-day high of 34.72. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
@@ -53,75 +53,88 @@ The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 2
 
 No names cleared the swing bar today. Every gapper is `swing_eligible: false`.
 
-Two up-gappers clear gap, price and cap. Both fail on the prior-day high and the 200-day:
+One near-miss:
 
-- **AVGO** +8.63% ($1.67T): 350.51 vs prior-day high 353.16 and 200-day 367.04. The cleanest catalyst on the list: "Broadcom Reports October-Quarter Financial Results and Raises AI Revenue Guidance," "Broadcom Reports Fiscal Fourth-Quarter 2026 Financial Results and Announces $20 Billion Buyback Authorization," and "Broadcom Reports Fiscal Q4 2026 Financial Results and Increases Dividend." It's the closest near-miss: $2.65 under the prior-day high, about $16.50 under the 200-day. If it opens over both, the scanner would have to re-run to say so. Watch only.
-- **AAL** +9.31% ($8.55B): 12.91 vs prior-day high 13.06 and 200-day 13.33. The only on-point catalyst is "US Airline Shares Rise as Crude Oil Prices Decline." That's a sector move, not company news. Two of the five headlines are about Anglo American, a different company. The packet has no WTI number to confirm the oil drop.
+- **BRVE** +24.45% ($3.08B): clears gap, price, cap and the 200-day (34.26 vs 23.89). Fails on the prior-day high: 34.26 vs 34.72, so 46 cents short. Catalyst: "Canaccord Genuity Initiates Braveheart Bio at Buy With $35 Price Target," with "Braveheart Bio Presents 52-Week Phase 2 Data for BHB-1893 in Obstructive Hypertrophic Cardiomyopathy" also in the set. Note the stock is already within a buck of that $35 target. If it opens over 34.72, the scanner would have to re-run to say so. Watch only.
 
 ## Market Trends of the Day
 
-A tech-led bounce with weak breadth underneath. Friday's proxies: QQQ +1.26%, SPY +0.27%, DIA -0.32%, IWM -0.37%. Only the Nasdaq proxy really moved, and AVGO's +8.63% on earnings and raised AI guidance is the obvious piece of that.
+Risk-off, and it was broad. Monday's proxies: QQQ -1.32%, SPY -1.13%, DIA -0.99%, IWM -0.87%. Friday's tech bounce didn't hold.
 
-AI hosting didn't join the bounce. IREN -12.16%, CIFR -10.42%, WULF -9.31%, all on huge RVOL (29.48, 22.15, 21.39) and all way under their 200-days. Their headline sets are full of friction: "Kentucky Regulators Suspend TeraWulf Subsidiary's Power Expansion Agreement," "Lansing Town Board Votes to Ban AI Data Centers Amid TeraWulf Project Proposal," "Cipher Digital Faces Regulatory Headwinds Following Potential Overseas Data-Center Penalties," and "B. Riley Adjusts TeraWulf Price Target to $22." So the market is splitting AI chip winners from AI landlords with debt.
+The large-cap movers were all down-gappers, each on its own story. BMY -8.43% on a failed Phase 3 ("Bristol Myers Squibb and Johnson & Johnson Phase 3 Milvexian Trial Fails Primary Endpoint"). STLA -8.38% on "North American Production Suspensions for Q1 2027" plus "Barclays Downgrades Stellantis to Underweight." INTC -5.13% with "Intel Warns of Prolonged PC Industry Downturn" in its set. NFLX -4.06% with no clear driver in the headlines.
 
-The macro framing is still the Fed and AI credit. Morgan Stanley's Mike Wilson says "peak hawkishness is serving up a second 'fat pitch' for stocks," pointing to "falling 2-year yields." On the other side: "A rare Nasdaq-100 pattern has only flashed in four bear markets since 1990, and now even Apple is showing signs of breakdown," and Bill Ackman "is steering clear of Nvidia's stock." Credit stress showed up outside tech too: the Triple-A slice of a $430 million mall bond (Destiny USA) got wiped out.
+AI hosting kept bleeding for another session. WULF -6.00%, IREN -4.35%, both far under their 200-days (17.54 and 39.58). WULF's set now adds "TeraWulf Subsidiary Plans $5.25 Billion Senior Secured Notes Offering" to the Kentucky regulatory suspension, and "TeraWulf CEO Paul Prager Addresses Market Selloff and Data Center Demand." More debt into a falling tape is the AI credit worry in one headline.
 
-Elsewhere: "US Airline Shares Rise as Crude Oil Prices Decline" (AAL +9.31%). HBAN -6.79% on a cybersecurity breach, and it raised its prime rate to 7.25%. Anthropic's post-IPO quiet period ended, with underwriters saying "buy."
+Overnight, Oracle is the swing factor. MarketWatch: "Why Oracle's earnings beat could bring good news for the AI trade." Barron's: "AI Spending Continues But is Generating Returns." But Nasdaq.com flags the stock isn't higher on the beat. On the strategist side: "JPMorgan and Jefferies slash 2027 S&P 500 targets as Kevin Warsh's Fed clouds the outlook," and "Despite the stock-market selloff, fund managers are still bullish. And that's why Bank of America is still bearish." Yahoo pushes back: "The stock market is pricing in an earnings collapse that may never come."
+
+Quantum caught a bid in small caps: PSQL +29.73% with "Pasqal Shares Rally Following NSA Post-Quantum Cryptography Advisory" in its set.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Thursday). These read as Friday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Friday). These read as Monday's close, not this morning's futures:
 
-- SPY 705.35 (prev 703.47), +0.27%
-- DIA 490.16 (prev 491.71), -0.32%
-- QQQ 640.19 (prev 632.21), +1.26%
-- IWM 263.2 (prev 264.18), -0.37%
+- SPY 697.4 (prev 705.35), -1.13%
+- DIA 485.3 (prev 490.16), -0.99%
+- QQQ 631.77 (prev 640.19), -1.32%
+- IWM 260.91 (prev 263.2), -0.87%
 
 VIX, 10Y, 3M, WTI and DXY are all null. No read on volatility or yields from the packet.
 
 Large-cap names vs prior-day high and the 200-day SMA (no VWAP or HOD, intraday data was unavailable):
 
-- **AVGO** 350.51: under its prior-day high of 353.16, under its 200-day of 367.04. RVOL 58.27.
-- **AAL** 12.91: under 13.06, under its 200-day of 13.33. RVOL 35.29.
-- **IREN** 12.06: under 14.03, way under its 200-day of 39.73. RVOL 29.48.
-- **CIFR** 6.62: under 7.8, under its 200-day of 16.32. RVOL 22.15.
-- **WULF** 9.25: under 10.37, under its 200-day of 17.58. RVOL 21.39.
-- **RIG** 4.46: under 4.64, under its 200-day of 5.81. RVOL 16.16.
-- **HBAN** 12.62: under 13.32, under its 200-day of 16.27. RVOL 69.18.
+- **BRVE** 34.26: under its prior-day high of 34.72, above its 200-day of 23.89. RVOL null.
+- **BMY** 54.86: under 55.84, under its 200-day of 60.49. RVOL 74.85.
+- **STLA** 3.06: under 3.38, way under its 200-day of 5.82. RVOL 38.49.
+- **WULF** 8.695: under 9.66, way under its 200-day of 17.54. RVOL 20.93.
+- **INTC** 51.825: under 55.3, way under its 200-day of 88.35. RVOL 24.7.
+- **IREN** 11.535: under 12.57, way under its 200-day of 39.58. RVOL 27.97.
+- **NFLX** 59.38: under 62.19, under its 200-day of 78.39. RVOL 18.27.
 
-Every large cap on the list is under both its prior-day high and its 200-day. On volume: daily bars are Alpaca IEX, a subset of the tape, and the RVOL figures look like a full session against a 20-day IEX average. Don't read those multiples literally.
-
-MarketWatch flags "a record $7.7 trillion options event" with "weakening market internals." The packet has no date for it.
+BRVE is the only large cap on the list above its 200-day. On volume: daily bars are Alpaca IEX, a subset of the tape, and the RVOL figures look like a full session against a 20-day IEX average. Don't read those multiples literally.
 
 ## Economic Data, Rates and the Fed
 
-**The econ calendar didn't load.** The packet says: "Live fetch failed and no cache available: 429 Client Error: Too Many Requests." So there's no list of today's or tomorrow's releases, and nothing here should be read as "no data today." Check a calendar yourself before the open.
+Straight from the packet's econ calendar (USD, high impact only). The scan ran at 7:06 ET, before these print, so there are no actuals:
 
-What the headlines say about rates: Reuters has global stocks rising "ahead of central bank meetings," and Morningstar's UK brief calls it "a Crucial Week for Interest Rates." Morgan Stanley's Wilson sees "falling 2-year yields" and thinks "the top is in for hawkish Fed expectations." HBAN raised its prime rate to 7.25%. The packet carries no yields or fed funds futures, so there's no read on what's priced in.
+**Today, December 15:**
+
+| Time | Release | Forecast | Previous |
+|---|---|---|---|
+| 8:30 AM ET | Core PPI m/m | 0.2% | 0.3% |
+| 8:30 AM ET | PPI m/m | -0.1% | 0.3% |
+
+Both are expected to cool from last month. A hot print against a -0.1% headline forecast would land on a tape already selling off on Fed worries. The rates read from headlines: JPMorgan and Jefferies cut 2027 S&P targets citing "Kevin Warsh's Fed." The packet carries no yields or fed funds futures, so there's no read on what's priced in.
+
+**Tomorrow, December 16:**
+
+| Time | Release | Forecast | Previous |
+|---|---|---|---|
+| 8:30 AM ET | Core Retail Sales m/m | -0.1% | 0.6% |
+| 8:30 AM ET | Retail Sales m/m | 0.0% | 0.2% |
 
 ## Coming Up
 
-- **Tomorrow's events:** unknown. The econ calendar fetch failed. Headlines mention central bank meetings this week but don't name dates.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers. Oracle is reporting per today's headlines ("Oracle to report; G20 summit to begin," Yahoo Finance, and "Oracle Earnings: What to Watch in Q2 as AI Spending Pressures Cash Flow and Stock Price," Barron's). The packet doesn't give a time. CABO has a special interest payment date set per "Cable One Sets Special Payment Date for Skipped Interest on Senior Notes," but no date is in the headline itself.
+- **Tomorrow's events:** Retail Sales and Core Retail Sales at 8:30 AM ET (forecasts 0.0% and -0.1%).
+- **Earnings:** `next_earnings_date` is null for all 20 gappers. NFLX has "Netflix Announces Date for Fourth Quarter 2026 Financial Results" in its set, but the date isn't in the headline. Oracle already reported Monday after the close.
 
 ## Skips and Traps
 
-- **The whole list, as a premise:** these are Friday's moves vs Thursday, not this morning's gaps.
-- **CABO** +168.71%: up on bad news. The headline set has "Cable One Prepares for Potential Chapter 11 Filing Amid Legal and Debt Challenges," a skipped interest payment, and "CoBank Issues Statement Regarding Litigation with Cable One." Cap prints as $22.4M, and `prev_close` 1.47 doesn't match `prior_close` 4.0. This is a distressed-debt squeeze. Trap.
-- **AVGO** +8.63%: real earnings catalyst, but under its prior-day high and its 200-day. Watch only.
-- **AAL** +9.31%: sector oil move, not company news, under its prior-day high and its 200-day. Skip.
-- **TANH** +60.47%: a pivot into "Global Live Entertainment" via a stand-up comedy tour, chairman resigned, two reverse splits, and a volatility halt. 20-day average volume of 327 shares. Trap.
-- **ZSQR** +79.64%: a symbol change and a 1-for-20 reverse split, not news. Price 3.00 equals the prior-day high. Skip.
-- **AUC** +37.38%: board changes, a ticker change and a 1-for-18 reverse split. $113.6M cap, 3,474-share 20-day average. Skip.
-- **AIIO** +46.82%: MoUs and partnerships through a subsidiary, a volatility halt, null cap, 4,054-share 20-day average. Skip.
-- **FISN** +51.79%: real news ("Deep Fission Announces Settlement Agreement with U.S. Nuclear Regulatory Commission"), but $300.4M cap, under its 200-day of 6.55, and its Q3 headline link reads "current liquidity falls short of the funding runway needed." Fails the cap bar. Skip.
-- **SFIX** +55.41%: earnings ("Stitch Fix Reports Fiscal Q1 2027 Financial Results"), but cap is null and 3.45 sits under the prior-day high of 3.48. Ineligible on missing data. Skip.
-- **BLIV** +37.16%: $38.9M cap, 20-day average of 25 shares. Skip.
-- **LITZ, WSTNU, GMEC, GMEU**: no catalyst found. WSTNU and GMEC have 20-day averages of 5 shares. Skip.
-- **AGXI** -36.06%: a $32 million PIPE after closing a SPAC deal. Down-gapper, null cap. Skip.
-- **IREN, CIFR, WULF**: AI hosting down-gappers under their 200-days, with regulatory and local pushback headlines. Neither watchlist trades shorts. Skip.
-- **HBAN** -6.79%: cybersecurity breach, plus "Wells Fargo Adjusts Price Target on Huntington Bancshares to $16 From $19." Skip.
-- **RIG** -6.89%: down-gapper under its 200-day despite "Transocean to Join S&P MidCap 400 Index." Skip.
+- **The whole list, as a premise:** these are Monday's moves vs Friday, not this morning's gaps.
+- **BRVE** +24.45%: real catalyst, above the 200-day, but 46 cents under its prior-day high and already near Canaccord's $35 target. Watch only.
+- **RPGL** +98.68%: up on bad news. The set is a Nasdaq late-filing notice and two reverse splits (1-for-16, 1-for-40). Cap null, 20-day average of 285 shares, and `prev_close` 20.8 doesn't match `prior_close` 39.0. Trap.
+- **MSAI** +79.30%: $9.0M cap, headlines are VP hires and Q3 results. RVOL 2945 on a 24,695-share average. Skip.
+- **BVC** +38.37%: a 20-F filing and a 1-for-10 reverse split, not news. $57.5M cap, 20-day average of 8 shares. Skip.
+- **AIOK** +38.09%: a special dividend and sale of its LPG carrier business. Cap null, 689-share average. Skip.
+- **VOGX** +32.64%: Cantor initiation at Overweight is real news, but $218.5M cap fails the bar and 14.71 sits under the prior-day high of 17.0 and the 200-day of 20.81. Skip.
+- **LIVE** +31.96%: $19.5M cap, 77-share average. Two of the five headlines are about different companies (Live Energy Minerals, Living REIT). Skip.
+- **PSQL** +29.73%: quantum names on an NSA advisory headline, but cap null and 6.24 under the prior-day high of 6.58. Skip.
+- **BSML, LRCU, USAX, USGG**: no catalyst found, cap null. Skip.
+- **AGXI** -33.30%: post-SPAC listing after a $32 million PIPE. Down-gapper, cap null. Skip.
+- **DGNX** -31.82%: a 10-for-1 share consolidation. Down-gapper. Skip.
+- **BMY** -8.43%: failed Phase 3. Down-gapper under its 200-day. Neither watchlist trades shorts. Skip.
+- **STLA** -8.38%: production suspensions and a Barclays downgrade. Skip.
+- **WULF, IREN**: AI hosting down-gappers under their 200-days. WULF is adding $5.25B in secured notes. Skip.
+- **INTC** -5.13%, **NFLX** -4.06%: down-gappers under their 200-days. Skip.
 
 ## Where the Two Brains Landed
 
