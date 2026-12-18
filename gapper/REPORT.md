@@ -1,43 +1,43 @@
-# Premarket Report: December 17, 2026
+# Premarket Report: December 18, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: for the large caps, the gaps are Wednesday's move, not this morning's.** The packet says "Scan run 2026-12-17 07:07 EST (premarket)." But `price` equals `prior_close` (or sits within half a cent) for SNDK 91.97, WULF 10.055 vs 10.05, RKLB 53.785 vs 53.78, INTC 53.535 vs 53.53 and PFE 25.47. The index proxies' `prev_close` (SPY 688.52, QQQ 626.38) matches the `last` values from yesterday's packet. So the gap column for those names is Wednesday's close vs Tuesday's close. Reads on this morning come from headlines only.
+**Read this first: for most names, the gaps are Thursday's move, not this morning's.** The packet says "Scan run 2026-12-18 07:07 EST (premarket)." But `price` equals `prior_close` (or sits within half a cent) for 14 of 20 gappers (and within 2 cents for SKIL, MEI and WOLF), including NVDA 137.785 vs 137.78, INTC 58.6, MU 862.03, CIFR 7.44 and CSCO 125.25. The index proxies' `prev_close` (SPY 696.11, QQQ 639.02) matches the `last` values from yesterday's packet. So the gap column is Thursday's close vs Wednesday's close. It also means the "above yesterday's high" check is comparing Thursday's close to Thursday's high, which a stale price can basically never pass. Reads on this morning come from headlines only.
 
-**Data gaps.** The scan logged 97 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news only (all via fiscal.ai, no timestamps). Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for FBYD, JBLG, CBRG, CBRX and CBRZ. `rvol` is null for 15 of 20. On most micro-caps, `prev_close` doesn't match `prior_close` (SKIL 1.78 vs 3.64, WLDSW 104.58 vs 23.7, FRSX 5.09 vs 4.78, CCOI 2.46 vs 3.36), so their gap numbers likely span more than one day. SNDK's 200-day SMA (1238.27 against a 91.97 price) still looks broken. The econ calendar came back with zero high-impact USD events for both today and tomorrow, with an empty note, so there's no way to tell from the packet whether that's a quiet calendar or a silent fetch gap.
+**Data gaps.** The scan logged 104 requests that failed even after retries. Yahoo was rate-limited and Yahoo's news host was blocked by the network proxy, so ticker headlines are from Alpaca news only (all via fiscal.ai, no timestamps). Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for BIII.U, UNX and BMNZ. `rvol` is null for BIII.U, OCC, UNX, SKIL, MEI, WOLF and BMNZ. Market news came from one feed only (MarketWatch Top, 9 items). SNDK's 200-day SMA (1235.76 against a 96.56 price) still looks broken. The econ calendar came back empty for today and tomorrow with an empty note.
 
 ## Summary
 
-- **The tape in one line:** Wednesday was a bounce led by tech. QQQ +2.02%, SPY +1.10%, IWM +0.73%, DIA +0.44%. Overnight, Al Jazeera via Google News: "Asian stock markets climb amid renewed faith in AI boom." No futures numbers in the packet.
-- **The catch we're watching:** Whether the AI bounce has legs against the credit worry. MarketWatch's hedge-fund founder piece says "the AI debt market is 'shaky,'" and JPMorgan strategists say "The stock market is pricing in almost double the recession risk that Wall Street economists see."
+- **The tape in one line:** Thursday was a big rip. QQQ +4.46%, SPY +3.30%, IWM +2.49%, DIA +2.17%. MarketWatch: "Chip stocks just entered a new bull market." No futures numbers in the packet for this morning.
+- **The catch we're watching:** Micron. MarketWatch at 09:07 GMT: "Why Micron's stock is dropping after earnings, and weighing down the broader AI trade." MU closed Thursday +7.62%, so if that reversal spreads, the chip rally gives some back today.
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Wednesday vs Tuesday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Thursday vs Wednesday for most names (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **SKIL** +105.06% ($33.5M, SEC-derived): "Skillsoft Reports Financial Results for the Third Quarter of Fiscal 2027"
-- **WLDSW** +88.83% ($569.3M, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **MB** +71.90% ($90.2M, SEC-derived): "Mediobanca Acts as Advisor to EssilorLuxottica in Giorgio Armani Stake Acquisition"
-- **GVAI** +51.55% ($49.6M, SEC-derived): "GoodVision AI Begins Trading on the Nasdaq Stock Exchange"
-- **HCAI** +47.37% ($109.2M, SEC-derived): "Huachen AI Parking Announces US$27.66M Overseas Structural Steel Supply Agreement"
-- **FBYD** +43.07% (cap null): "Falcon's Beyond Global, Inc. Scheduled for Forward Stock Split"
-- **JBLG** +40.98% (cap null): no headline in the packet (`catalyst_found: false`)
-- **NWGL** -37.07% ($431.7M, SEC-derived): "CL Workshop Group Announces Ecozen as Operations and Management Headquarters"
-- **CCOI** +36.66% ($171.8M, SEC-derived): "Form 4 Filing by Henry W. Kilmer"
-- **NEWTO** +36.38% ($1.02B, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **CBRG** +34.55% (cap null): no headline in the packet (`catalyst_found: false`)
-- **CBRX** +33.98% (cap null): no headline in the packet (`catalyst_found: false`)
-- **CUVL** -33.91% ($172.0M, SEC-derived): "Clinuvel Pharmaceuticals' Vitiligo Trial Shows No Significant Improvement"
-- **CBRZ** -33.82% (cap null): no headline in the packet (`catalyst_found: false`)
-- **FRSX** +33.40% ($954.9M, SEC-derived): "Foresight Receives Firm Purchase Order for First Commercial Production Batch of Smart City Systems in Japan"
-- **SNDK** +11.84% ($13.09B, SEC-derived): "Bernstein Adjusts Price Target on Sandisk Corporation to $160 From $375"
-- **WULF** +9.53% ($5.04B, SEC-derived): "TeraWulf Completes 168 MW AI Data Center Expansion at Lake Mariner"
-- **RKLB** -5.69% ($33.99B, SEC-derived): "Rocket Lab Receives FCC Approval for Acquisition of Iridium Communications"
-- **INTC** +4.32% ($284.54B, SEC-derived): "Intel Selects Bechtel to Complete Fab 62 Facility in Arizona"
-- **PFE** -4.21% ($145.18B, SEC-derived): "European Commission Approves Expanded Indication for Pfizer's TALZENNA"
+- **BIII.U** +93.53% (cap null): "Black Spade Acquisition III Co and Astrum Amend Merger Agreement"
+- **OCC** +59.75% ($113.7M, SEC-derived): "Optical Cable Corporation Schedules Conference Call to Discuss Fourth Quarter and Fiscal Year 2026 Results"
+- **UNX** -52.43% (cap null): no headline in the packet (`catalyst_found: false`)
+- **SKIL** +44.66% ($48.5M, SEC-derived): "Skillsoft Reports Financial Results for the Third Quarter of Fiscal 2027"
+- **MEI** +37.74% ($278.8M, SEC-derived): "Methode Electronics to Sell Hetronic Business to Allgon for Approximately $100 Million"
+- **WOLF** +36.69% ($1.58B, SEC-derived): "Wolfspeed and Micron Announce $600 Million Strategic Collaboration"
+- **BMNZ** -36.46% (cap null): no headline in the packet (`catalyst_found: false`)
+- **CIFR** +13.33% ($3.40B, SEC-derived): "Cipher Digital Announces Key Development Milestones for Texas Data Center Sites"
+- **ONDS** +12.87% ($2.40B, SEC-derived): "Cyberhawk Receives Nationwide FAA Waiver for Multi-Drone BVLOS Operations"
+- **NVDA** +11.97% ($3.31T, SEC-derived): "NVIDIA Proposing New Revenue-Sharing Model With Cloud Providers"
+- **INTC** +9.46% ($311.46B, SEC-derived): "Intel Releases Slim Bootloader 26.06"
+- **IREN** +7.71% ($4.72B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
+- **MU** +7.62% ($974.66B, SEC-derived): "Micron and Wolfspeed Announce $600 Million Strategic Collaboration"
+- **ORCL** +6.81% ($376.98B, SEC-derived): "Natural Gas Pipeline Approved for Oracle's AI Data Center"
+- **RIG** +6.61% ($5.22B, SEC-derived): "REALM Acquires Enclave Place, Transocean's U.S. Headquarters"
+- **NOK** +6.05% ($46.83B, SEC-derived): "Nokia Announces New Energy Efficiency Initiatives for Network Solutions"
+- **SOFI** +5.30% ($16.38B, SEC-derived): "SoFi Market Strategist Comments on AI-Linked Stock Volatility"
+- **IBIT** +5.25% ($37.37B, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **SNDK** +4.99% ($13.74B, SEC-derived): "Binance Adds SanDisk (SNDK) to USDC-Settled TradFi Perpetual Futures"
+- **CSCO** +4.25% ($493.79B, SEC-derived): "Netformx Expands AssetXpert Platform for Cisco Partners"
 
 ## Day Trading Watchlist
 
@@ -45,96 +45,93 @@ The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RV
 
 No names cleared the day-trading bar today. Every gapper is `day_eligible: false`.
 
-Three up-gappers clear gap, price, cap and RVOL, and all three fail on the prior-day high:
+Twelve up-gappers clear gap, price, cap and RVOL, and every one fails on the prior-day high. That's the stale-price problem from the top: price is Thursday's close, and the prior-day high is Thursday's high.
 
-- **INTC** +4.32% ($284.54B, rvol 28.77): 53.535 vs prior high 54.5.
-- **SNDK** +11.84% ($13.09B, rvol 49.48): 91.97 vs prior high 92.57.
-- **WULF** +9.53% ($5.04B, rvol 17.61): 10.055 vs prior high 10.14.
+- **CIFR** 7.44 vs 8.09 (rvol 32.28)
+- **ONDS** 4.21 vs 4.25 (rvol 30.96)
+- **NVDA** 137.785 vs 138.44 (rvol 46.27)
+- **INTC** 58.6 vs 58.83 (rvol 32.38)
+- **IREN** 13.2 vs 13.82 (rvol 33.63)
+- **MU** 862.03 vs 866.0 (rvol 65.36)
+- **ORCL** 120.08 vs 121.05 (rvol 38.6)
+- **RIG** 4.675 vs 4.8 (rvol 17.19)
+- **NOK** 8.155 vs 8.18 (rvol 14.47)
+- **SOFI** 12.62 vs 12.76 (rvol 21.65)
+- **SNDK** 96.56 vs 98.44 (rvol 48.18)
+- **CSCO** 125.25 vs 126.13 (rvol 40.58)
 
-With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+IBIT (26.06 vs 26.27) would also be on that list but has no catalyst. WOLF has no rvol. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
 The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 200-day SMA, market cap >= $800M, and a real catalyst (earnings on the gap day, or news with no earnings). Before 9:30 the scanner uses the current price as a stand-in for the open.
 
-| Ticker | Catalyst | Trend context | Idea | Second-brain check | Conviction |
-|---|---|---|---|---|---|
-| FRSX | "Foresight Receives Firm Purchase Order for First Commercial Production Batch of Smart City Systems in Japan." News, no earnings in the packet (`next_earnings_date` is null). Theme: autonomy and smart-city systems moving to a first commercial order. | Open stand-in 6.79 vs prior-day high 4.78 and 200-day SMA 1.59. Clears both on paper. | Watch and build a plan, not a trade. Swing management isn't built yet: no stop, no target, no size. If anything, a starter idea only after real volume shows up and the open holds above 4.78. | Single-brain run. | 🔴 |
+No names cleared the swing bar today. Every gapper is `swing_eligible: false`.
 
-**Why FRSX is red, not just yellow:** the data integrity rule fires. Market cap is $954,907,718, under the $2B floor for a non-suspect swing name. That alone makes it 🔴.
+Near-misses that clear gap, price and cap but fail on prior high and the 200-day:
 
-The rest of the packet backs up the caution:
-
-- 20-day average volume is 766 shares and `rvol` is null. A $955M company trading a few hundred shares a day doesn't add up.
-- The same headline set includes "Foresight Autonomous Receives Nasdaq Delisting Notice and Files Appeal."
-- The 200-day SMA of 1.59 against a 6.79 price, next to that delisting notice, could mean a share consolidation the SMA and the SEC share count haven't caught. The packet doesn't confirm a split either way, so treat both the cap and the 200-day as unverified.
-- `prev_close` (5.09) and `prior_close` (4.78) disagree, so the 33.40% gap may not be a one-day number.
-
-The only dollar figure in the headlines is a "$1.3 Million Conditional Order." That's an order, not reported revenue, so the revenue trigger doesn't apply here. The cap trigger is enough.
-
-Near-misses that didn't make it:
-
-- **SNDK** +11.84% ($13.09B): 91.97 is 60 cents under the prior-day high of 92.57. Its 200-day (1238.27) looks broken, so that check can't be trusted either way. And the lead headline is a price-target cut from $375 to $160.
-- **WULF** +9.53% ($5.04B): 10.055 vs prior high 10.14, and well under the 200-day at 17.48. The set has "Anthropic Agrees to Support TeraWulf Financing for Kentucky Data Center" plus the 168 MW expansion. A bounce in a downtrend.
-- **NEWTO** +36.38% ($1.02B): no catalyst, and 20-day average volume is 0.
+- **WOLF** +36.69% ($1.58B): 29.58 vs prior high 29.86 and 200-day 30.86. The catalyst is real: "Wolfspeed and Micron Announce $600 Million Strategic Collaboration." Two of the five headlines in its set are other companies (Grey Wolf Health, Wolftank). Average volume is 113,008 and rvol is null. Even if it cleared, the cap is under $2B, so the data integrity rule would have made it 🔴.
+- **CIFR** +13.33% ($3.40B): 7.44 vs prior high 8.09, under the 200-day at 16.14. "Cipher Digital Signs 56 MW AI Hosting Agreement with Fluidstack" is in the set. A bounce in a downtrend.
+- **ONDS** +12.87% ($2.40B): 4.21 vs 4.25, under the 200-day at 8.0. Bad news in the set, see Skips and Traps.
+- **NVDA** +11.97% ($3.31T): 137.785 vs 138.44, under the 200-day at 199.14. The set is mostly investigation and export-control headlines.
+- **INTC** +9.46% ($311.46B): 58.6 vs 58.83, under the 200-day at 88.5. The set includes "Cantor Fitzgerald Lowers Intel Price Target to $60.00."
 
 ## Market Trends of the Day
 
-Risk-on bounce after two straight down days, with tech in front. Wednesday's proxies: QQQ +2.02%, SPY +1.10%, IWM +0.73%, DIA +0.44%. The overnight headline agrees: "Asian stock markets climb amid renewed faith in AI boom" (Al Jazeera).
+Full-on risk-on Thursday, led by tech. QQQ +4.46%, SPY +3.30%, IWM +2.49%, DIA +2.17%. MarketWatch frames it two ways: "Chip stocks just entered a new bull market," and "This week's sharp stock-market rally was right on schedule. Here's why it might not last, according to these strategists."
 
-The AI trade is the story both ways. On the bull side, Morningstar: "Broadcom Earnings Review: Strong AI Chip Growth Drives 2027 Guidance Higher." Nasdaq ran "Nvidia Trades for Less Than 8 Times Forward Earnings While Growing Revenue 103%." Yahoo Finance has Brent Thill's "$20 of Earnings Power" case for Oracle. Amazon's Andy Jassy says AWS can become a $1 trillion business, with MarketWatch noting the $220 billion bill attached. In the gappers, SNDK +11.84%, WULF +9.53% and INTC +4.32% all bounced on heavy rvol.
+The AI and semis trade did the work. NVDA +11.97%, INTC +9.46%, MU +7.62%, SNDK +4.99%, all on rvol north of 30. AI hosting names bounced too: CIFR +13.33%, IREN +7.71%. IREN's set has "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN." Crypto came along, IBIT +5.25%.
 
-On the bear side: the AI debt market is "shaky," per MarketWatch's hedge-fund founder piece, and "Salesforce's stock could trail its rivals as AI worries turn into financial reality, analyst warns." JPMorgan says the market is pricing in almost double the recession risk economists see, citing "the decline in bank and other cyclical stocks." Reuters: "Emerging markets lose their shine as Fed tests two-year rally."
+This morning's headlines lean the other way. MU is "dropping after earnings, and weighing down the broader AI trade," and "Micron's days of blowout earnings forecasts may be in the past." A famed short seller says "AI profits are 'on steroids' and it's going to be bad news if there's a decline in spending." And "The 'leading indicator of leading indicators' is flashing warning signs for profit growth next year." So the setup is a big up day into a morning where the AI leader of the week is reversing.
 
-Biotech is binary this morning. MarketWatch: "Moderna's stock soars as cancer vaccine developed with Merck shows 'encouraging' results in bladder cancer." MRNA isn't in the gapper list, so no levels on it. On the other side, CUVL -33.91% on a failed vitiligo trial, and PFE -4.21% with "Goldman Sachs Adjusts Price Target on Pfizer to $24 From $28" in its set.
-
-The micro-cap list is mostly noise: a de-SPAC, a forward split, ticker collisions and multi-day gaps. More in Skips and Traps.
+Every large-cap gapper except MU and CSCO is still under its 200-day. That's a relief rally inside downtrends, not a confirmed trend change.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Tuesday). These read as Wednesday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Wednesday). These read as Thursday's close, not this morning's futures:
 
-- SPY 696.11 (prev 688.52), +1.10%
-- DIA 479.62 (prev 477.54), +0.44%
-- QQQ 639.02 (prev 626.38), +2.02%
-- IWM 258.47 (prev 256.59), +0.73%
+- SPY 719.07 (prev 696.11), +3.30%
+- DIA 490.04 (prev 479.62), +2.17%
+- QQQ 667.54 (prev 639.02), +4.46%
+- IWM 264.9 (prev 258.47), +2.49%
 
 VIX, 10Y, 3M, WTI and the dollar all came back null. No breadth data in the packet. No intraday levels for any gapper.
 
-What the packet does have: INTC (53.535) sits under its prior high of 54.5 and far under its 200-day (88.43). WULF (10.055) is 9 cents under its prior high (10.14) and under its 200-day (17.48). RKLB (53.785) slid under its prior high (56.01) and sits under its 200-day (76.32). PFE (25.47) is under its 200-day (27.1). SNDK's 200-day still looks like a split-adjustment error and shouldn't be used.
+What the packet does have: MU (862.03) sits above its 200-day (800.28) and just under its prior high (866.0). CSCO (125.25) is above its 200-day (105.32) and 88 cents under its prior high (126.13). Those are the only two large-cap gappers above their 200-days. NVDA (137.785) is far under its 200-day (199.14). IREN (13.2) is about a third of its 200-day (39.15). SNDK's 200-day still looks like a split-adjustment error and shouldn't be used.
 
 ## Economic Data, Rates and the Fed
 
-The packet's econ calendar (USD, high impact only) lists no releases for today, 2026-12-17, and none for tomorrow, 2026-12-18. The `note` field is empty, so the packet doesn't say whether the feed failed. Treat it as "nothing listed," not as confirmed quiet.
+The packet's econ calendar (USD, high impact only) lists no releases for today, 2026-12-18, and none for tomorrow, 2026-12-19. The `note` field is empty, so the packet doesn't say whether the feed failed. Tomorrow is a Saturday, so an empty list there is expected. Treat today as "nothing listed," not as confirmed quiet.
 
-On the Fed, the only read is Reuters via Google News: "Emerging markets lose their shine as Fed tests two-year rally." The bond-side warning from MarketWatch is that bond investors aren't getting paid enough "given ballooning deficits and sticky inflation." Rates data (10Y, 3M) is null, so there's no read on yields.
+There are no Fed or rates headlines in today's market news, and rates data (10Y, 3M) is null. No read on yields or the Fed path from the packet.
 
 ## Coming Up
 
-- **Tomorrow's events:** No high-impact USD releases on the calendar for 2026-12-18.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers. Market news has Barron's: "Nike Investors Aren't Expecting a Merry Earnings Report." No date or timing in the packet.
+- **Tomorrow's events:** No high-impact USD releases on the calendar for 2026-12-19 (Saturday).
+- **Earnings:** `next_earnings_date` is null for all 20 gappers. Market news has "Nike tests Wall Street's patience with a turnaround that's taking years to manifest." No date or timing in the packet. OCC's set has "Optical Cable Corporation Schedules Conference Call to Discuss Fourth Quarter and Fiscal Year 2026 Results," but the packet doesn't give the date.
 
 ## Skips and Traps
 
-**No catalyst, skip:** WLDSW, JBLG, NEWTO, CBRG, CBRX and CBRZ all have `catalyst_found: false`. WLDSW and NEWTO also show a 20-day average volume of 0. JBLG, CBRG, CBRX and CBRZ have no market cap.
+**No catalyst, skip:** UNX, BMNZ and IBIT have `catalyst_found: false`. UNX and BMNZ also have no market cap, and UNX shows a 15-share 20-day average.
 
 **Up on bad news, trap:**
 
-- **CCOI** +36.66%: the set includes "Pomerantz LLP Investigates Cogent Communications Holdings, Inc. for Potential Securities Fraud" and "Wells Fargo Downgrades Cogent Communications to Underweight." Nothing in the set explains a pop. $171.8M cap, and `prev_close` (2.46) vs `prior_close` (3.36) says this gap spans more than one day.
-- **SNDK** +11.84%: the lead headline is a Bernstein price-target cut from $375 to $160, plus "SanDisk Director Reports Insider Share Disposal." Already off the lists on the prior-high check, but don't read the bounce as news-driven.
+- **ONDS** +12.87%: the set includes "Aston Martin Aramco Formula One Team Terminates Sponsorship with Ondas," "Aston Martin F1 Staff Resign Over Partnership with Ondas," and "Ondas Inc. Files SEC Report Regarding Share Sale and Registration." A lost sponsor plus a share sale filing doesn't explain a pop.
+- **NVDA** +11.97%: four of five headlines are bad: "Commerce Department Discloses Timeline of NVIDIA-Megaspeed Investigation," "Commerce Secretary Howard Lutnick to Testify on Nvidia Export Controls," "Reported Theft of NVIDIA Chips from Foxconn Subsidiary in Taiwan," and a House Democrat demanding a briefing on the investigation. The move looks sector-driven, not news-driven.
+- **ORCL** +6.81%: the pipeline approval is good news, but the set also has "Oracle Reports $555 Million Restructuring Charge" and "Oracle to Refund $13.3 Billion in Customer Prepayments Following Regulatory Changes." Under the 200-day at 148.91.
+- **SOFI** +5.30%: the set has "Goldman Sachs Maintains SoFi Technologies With Hold Rating, Cuts Target Price to $16" and "BofA Securities Upgrades SoFi Technologies to Neutral From Outperform" (the headline says upgrade, but Neutral from Outperform reads as a step down). Nothing bullish on the company itself.
+- **SNDK** +4.99%: Wells Fargo lowered its target and Bernstein's $375 to $160 cut is still in the set. Already off the lists on the prior-high check.
 
 **Other skips:**
 
-- **SKIL** +105.06%: the earnings headline is stale. The set also has "Skillsoft to Report Third Quarter Fiscal 2027 Financial Results on December 9." $33.5M cap, and `prev_close` 1.78 vs `prior_close` 3.64 means this is a multi-day number.
-- **MB** +71.90%: four of five headlines are about Mediobanca, not MasterBeef. The only on-ticker one is an AGM results notice. No real catalyst.
-- **GVAI** +51.55%: "GoodVision AI and Calisa Acquisition Corp. Announce Completion of Business Combination." A fresh de-SPAC with a 291-share 20-day average. $49.6M cap.
-- **HCAI** +47.37%: the $27.66M steel supply deal is real news, but the set also shows a $2.75M registered direct offering. $109.2M cap, 6,990-share average.
-- **FBYD** +43.07%: a forward stock split headline, and no market cap.
-- **FRSX**: on the swing list but red. See above.
-- **INTC**, **WULF**: under prior-day highs and under 200-days. See the near-misses above.
-- **NWGL** -37.07%: giving back yesterday's +142.06%. The $200 Million ATM headline is still in the set.
-- **CUVL** -33.91%: down on a failed trial. 115-share 20-day average. Untradeable.
-- **RKLB** -5.69%, **PFE** -4.21%: down-gappers under their 200-days. No setup.
+- **BIII.U** +93.53%: a SPAC unit. "Astrum Space to Combine With Black Spade Acquisition III at $1 Billion Valuation." No market cap, 15-share 20-day average, and the price (21.25) doesn't match the prior close (10.4). Untradeable print.
+- **OCC** +59.75%: the headlines are a call scheduling notice, old Q3 results and a CFO share sale. Nothing in the set explains a 60% move. $113.7M cap, 5,698-share average.
+- **SKIL** +44.66%: the Q3 earnings headline is the same one from yesterday's packet, and the set still has the December 9 report-date notice. $48.5M cap.
+- **MEI** +37.74%: the Hetronic sale for about $100 million and "Sidoti & Co. Upgrades Methode Electronics to Buy" are real, but so is "Levi & Korsinsky Initiates Investigation into Methode Electronics." $278.8M cap, under the $800M swing floor, and under its 200-day (11.99).
+- **WOLF**: the best catalyst on the list but fails prior high and 200-day, and sub-$2B. See the swing near-misses.
+- **MU** +7.62%: earnings and a $25B New York investment in the set, plus "Wells Fargo Downgrades Micron Technology to Equalweight." This morning's MarketWatch says the stock is dropping after earnings. Gap was under 8% anyway.
+- **CIFR**, **IREN**, **INTC**, **RIG**, **NOK**: real news in each set (RIG's "$2 Billion in New Drilling Contracts" and S&P MidCap 400 add, NOK's Fitch outlook change to positive), but all under prior-day highs and under 200-days.
+- **CSCO** +4.25%: dividend increase and an AI research consortium. Above its 200-day, under its prior high, and the gap is too small for swing.
 
 ## Where the Two Brains Landed
 
