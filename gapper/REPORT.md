@@ -1,45 +1,43 @@
-# Premarket Report: December 21, 2026
+# Premarket Report: December 22, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: for the large caps, the gaps are Friday's move, not this morning's.** The packet says "Scan run 2026-12-21 07:13 EST (premarket)." But `price` equals `prior_close` (or sits within half a cent) for all nine large-cap gappers: BB 12.72, IREN 14.185 vs 14.19, NKE 31.76, CCL 31.25, MU 806.55, RIG 4.89, CSCO 130.98, SNDK 92.32, CMCSA 26.62. Their `prev_close` values (MU 862.03, IREN 13.2, RIG 4.675, CSCO 125.25, SNDK 96.56) are the prices from Friday's packet, which were Thursday's closes. The index proxies' `prev_close` (SPY 719.07, QQQ 667.54) matches the `last` values from Friday's packet too. So the gap column is Friday's close vs Thursday's close, and the "above yesterday's high" check is comparing Friday's close to Friday's high. The microcaps are messier: some show a live move vs `prior_close` (GSHR 15 vs 10.67, FXHO 7.18 vs 5.07), most don't.
+**Read this first: for the large caps, the gaps are Monday's move, not this morning's.** The packet says "Scan run 2026-12-22 07:07 EST (premarket)." But `price` sits on or within two cents of `prior_close` for all five large-cap gappers: VKTX 28.03 vs 28.05, ONDS 5.155 vs 5.16, STLA 3.10, F 12.49, IREN 13.50. The index proxies' `prev_close` values (SPY 727.31, QQQ 677.8) and IREN's (14.185) match the `last` and `price` values in Monday's report, which were Friday's closes. So the gap column is Monday's close vs Friday's close, and the "above yesterday's high" check is comparing Monday's close to Monday's high. That matters more than usual today, because the headlines say chips are selling off this morning and none of that is in the prices below.
 
-**Data gaps.** The scan logged 105 requests that failed even after retries. Yahoo was rate-limited and its news host was blocked by the network proxy, so ticker headlines come from Alpaca news only (all via fiscal.ai, no timestamps). Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open`, `premarket_volume` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for NWCL, LIS, NTH and GSHR. `rvol` is null for EUDA, NWCL, LIS, CABO, GENVR, ZDGE, NTH, GSHR, FXHO and NBTX. SNDK's 200-day SMA (1233.39 against a 92.32 price) still looks broken. The econ calendar came back empty for today and tomorrow with an empty note.
+**Data gaps.** The scan logged 86 requests that failed even after retries. Yahoo was rate-limited and its news host was blocked by the network proxy, so ticker headlines come from Alpaca news only (all via fiscal.ai, no timestamps). Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open`, `premarket_volume` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for SVAQU, DPU, LNOK, SVAQ, ASTG, ASTT, GSHR, RPGL and NBCM. `rvol` only exists for ONDS, STLA, F and IREN, and those readings (24x to 42x) look inflated: the average volume comes from the IEX feed, which the packet notes is only a subset of the full tape.
 
 ## Summary
 
-- **The tape in one line:** Friday followed through on Thursday's rip. QQQ +1.54%, SPY +1.15%, DIA +1.08%, IWM +0.71% (ETF proxies, Friday vs Thursday). This morning's headlines: "Stock markets firmer on AI recovery" (AFP) and "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap" (Bloomberg). No futures numbers in the packet.
-- **The catch we're watching:** Whether the AI recovery story holds. MU gave back 6.44% Friday after its earnings, while Citadel Securities is "turning bullish" after the AI slump. No price data this morning to tell which side is winning.
+- **The tape in one line:** Monday was a quiet green day, SPY +0.58%, DIA +0.39%, IWM +0.31%, QQQ flat at +0.03% (ETF proxies, Monday vs Friday). This morning's headlines have turned: "Selloff in Chip Stocks Puts Year-End Rally on Hold: Markets Wrap" (Bloomberg). No futures numbers in the packet.
+- **The catch we're watching:** Chip export restrictions. MarketWatch: "Nvidia and ASML’s stocks fall after Congress passes the Match Act. Why Beijing may hold its fire." If Beijing retaliates, or the selling spreads past chips, Monday's levels don't mean much.
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Friday vs Thursday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Monday vs Friday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **JUNS** +219.68% ($4.2M, SEC-derived): "Jupiter Neurosciences Completes Acquisition of Vibes Therapeutics and Announces $80 Million Private Placement"
-- **EUDA** +69.26% ($7.4M, SEC-derived): "EUDA Health Subsidiary Melana International Wins Golden Bull Award 2026 Singapore"
-- **NWCL** +61.36% (cap null): "newcleo Completes Assembly of PRECURSOR Reactor Prototype"
-- **LIS** +55.42% (cap null): "LIS Technologies Inc. Completes Initial Public Offering"
-- **CABO** +50.60% ($21.5M, SEC-derived): "Cable One Cleared to Proceed with MBI Acquisition"
-- **GENVR** +49.57% ($2.08B, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **ZDGE** +46.83% ($1.6M, SEC-derived): "Zedge Reports First Quarter Fiscal 2027 Financial Results"
-- **NTH** +44.69% (cap null): "Nth Cycle Files SEC Form 4 Disclosures for Executive and Director Equity Grants"
-- **GSHR** +40.58% (cap null): "Gesher Acquisition Corp. II Secures $800,000 in Working Capital Financing"
-- **FXHO** +40.23% ($12.2M, SEC-derived): "UTime Limited Announces Change of Ticker Symbol to FXHO"
-- **NBTX** -39.12% ($953.7M, SEC-derived): "Nanobiotix to Receive $21 Million Second Tranche Under Strategic Royalty Monetization Agreement"
-- **BB** +8.90% ($7.43B, SEC-derived): "Société BIC Announces Share Capital Adjustment Following Share Cancellation"
-- **IREN** +7.46% ($5.07B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **NKE** -6.73% ($27.17B, SEC-derived): "Nike Implements Hiring Freeze and Travel Reductions for Fiscal Second Half"
-- **CCL** +6.51% ($42.02B, SEC-derived): "Carnival Corporation Increases Quarterly Dividend"
-- **MU** -6.44% ($911.93B, SEC-derived): "Micron Technology Reports Record First-Quarter Fiscal 2027 Results and Announces $36 Billion Stock Repurchase Program"
-- **RIG** +4.60% ($5.46B, SEC-derived): "REALM Acquires Enclave Place, Transocean's U.S. Headquarters"
-- **CSCO** +4.57% ($516.38B, SEC-derived): "Greek Cybersecurity Authority Warns of Active Exploitation in Cisco Secure Firewall Systems"
-- **SNDK** -4.39% ($13.14B, SEC-derived): "SanDisk Launches SANDISK Guardian Series High-Endurance Storage Solutions"
-- **CMCSA** +4.27% ($54.92B, SEC-derived): "Goldman Sachs Adjusts Price Target on Comcast to $27 From $23"
-
-BB's first headline is about Société BIC, not BlackBerry. Its actual catalyst in the set is "BlackBerry Reports Fiscal Q3 2027 Financial Results."
+- **CSBR** +94.07% ($186.9M, SEC-derived): "Champions Oncology Announces Corellia AI's Exclusive Licensing Agreement with Ipsen"
+- **DGNX** +67.19% ($277.6M, SEC-derived): "Diginex Publishes Independent Evaluation of Primark's Amader Kotha Helpline"
+- **SVAQU** +63.73% (cap null): no headline in the packet (`catalyst_found: false`)
+- **DPU** +52.69% (cap null): "Nexpu Subsidiary Enters into AI Software Development Agreement"
+- **EUDA** +46.68% ($10.8M, SEC-derived): "EUDA Health Subsidiary Melana International Wins Golden Bull Award 2026 Singapore"
+- **LNOK** -41.67% (cap null): no headline in the packet (`catalyst_found: false`)
+- **SVAQ** -35.17% (cap null): "EigenQ Announces Martin Zinny to Continue as CFO Following Business Combination with Silicon Valley Acquisition Corp."
+- **CURX** +34.82% ($8.1M, SEC-derived): "Curanex Pharmaceuticals Reports Third Quarter 2026 Financial Results"
+- **JOB** +33.82% ($799.9M, SEC-derived): "GEE Group Reports Fiscal Q3 Results and Engagement of Strategic Advisor"
+- **ASTG** +33.64% (cap null): no headline in the packet (`catalyst_found: false`)
+- **ASTT** +33.52% (cap null): no headline in the packet (`catalyst_found: false`)
+- **VKTX** -27.72% ($3.57B, SEC-derived): "Viking Therapeutics Shares Decline Following AbbVie Licensing Deal"
+- **GSHR** -27.20% (cap null): "Gesher Acquisition Corp. II Secures $800,000 in Working Capital Financing"
+- **YAAS** -27.05% ($7.7M, SEC-derived): "Trading Halt Announced for Youxin Technology Ltd"
+- **RPGL** -26.85% (cap null): "Republic Power Group Limited Receives NASDAQ Notice Regarding Late Filing of Form 20-F"
+- **NBCM** -26.21% (cap null): no headline in the packet (`catalyst_found: false`)
+- **ONDS** +9.68% ($2.94B, SEC-derived): "Ondas Subsidiary Dzyne Technologies Awarded $500 Million U.S. Army Contract"
+- **STLA** +7.64% ($8.98B, SEC-derived): "Stellantis Plans US Vehicle Price Increases for 2027"
+- **F** +5.31% ($46.55B, SEC-derived): "Families of Deceased Students File Wrongful Death Lawsuits Against Ford Motor Company"
+- **IREN** -4.83% ($4.82B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
 
 ## Day Trading Watchlist
 
@@ -47,16 +45,13 @@ The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RV
 
 No names cleared the day-trading bar today. Every gapper is `day_eligible: false`.
 
-Six up-gappers clear gap, price, cap and RVOL, and every one fails on the prior-day high. Same stale-price problem as Friday: price is Friday's close, and the prior-day high is Friday's high.
+Three up-gappers clear gap, price, cap and RVOL, and all three fail on the prior-day high. Price here is Monday's close and the prior-day high is Monday's high, so this check can't really pass on stale prices.
 
-- **BB** 12.72 vs 13.62 (rvol 71.52)
-- **IREN** 14.185 vs 14.23 (rvol 29.16)
-- **CCL** 31.25 vs 31.77 (rvol 58.99)
-- **RIG** 4.89 vs 4.91 (rvol 24.55)
-- **CSCO** 130.98 vs 132.31 (rvol 71.99)
-- **CMCSA** 26.62 vs 26.82 (rvol 37.02)
+- **STLA** 3.10 vs 3.10 (rvol 26.39). A dead tie. The rule needs a break above, not a touch. It would have been pulled as a trap anyway, see below.
+- **F** 12.49 vs 12.55 (rvol 26.59). Six cents short.
+- **ONDS** 5.155 vs 5.39 (rvol 42.31)
 
-GENVR clears gap, price and cap but has no rvol and no catalyst. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
 
 ## Swing Watchlist
 
@@ -64,68 +59,72 @@ The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 2
 
 No names cleared the swing bar today. Every gapper is `swing_eligible: false`.
 
-Near-misses that clear gap, price and cap:
+Near-misses:
 
-- **BB** +8.90% ($7.43B): above the 200-day (12.72 vs 7.89) but under the prior high (13.62). Catalyst is earnings: "BlackBerry Reports Fiscal Q3 2027 Financial Results." The set also has "RBC Capital Markets Adjusts BlackBerry Price Target to $11," which is under the 12.72 price. Closest thing to a swing setup in the packet, but it fails the bar.
-- **GENVR** +49.57% ($2.08B): no catalyst, 3.5 vs prior high 4.2, 2,876-share average volume. The name field says "Gen Digital Inc." at $3.50 with a $2.08B cap, which doesn't look like the parent's common stock. Don't trust that cap.
+- **ONDS** +9.68% ($2.94B): the only up-gapper that clears gap, price and cap. Fails twice on levels: under the prior high (5.155 vs 5.39) and well under the 200-day (7.95). The catalyst is the best in the packet: "Ondas Subsidiary Dzyne Technologies Awarded $500 Million U.S. Army Contract." The set also has "Ondas Inc. Files SEC Report Regarding Share Sale and Registration," so there's dilution risk next to the good news.
+- **JOB** +33.82% ($799.9M): lands a hair under the $800M cap floor and under the prior high (7.28 vs 7.43). Don't read it as close. The set includes a reverse split and average volume is 166 shares, so that cap figure looks suspect.
 
 ## Market Trends of the Day
 
-Friday was a smaller follow-through after Thursday's big rally, still tech-led. QQQ +1.54%, SPY +1.15%, DIA +1.08%, IWM +0.71%. This morning's headlines point the same way: "Stock markets firmer on AI recovery" (AFP), "Asian Stocks Advance After Wall Street Tech Rally: Markets Wrap" (Bloomberg), and "Citadel Securities dodged the AI stock slump. Now a sudden shift in how companies use the service has it turning bullish." (MarketWatch).
+Chips are the story this morning. MarketWatch says "Semiconductor stocks are slumping Tuesday in premarket trade in the wake of the House following the Senate in passing export-restriction laws, though analysts say China may wait before retaliating." Bloomberg's wrap says the selloff "Puts Year-End Rally on Hold." An earlier AFP headline, "Stock markets rise on AI recovery," is from overnight and already looks out of date.
 
-Year-end bulls are out. Goldman: "Is Santa real? Goldman Sachs says these forces could drive a stock-market rally into the end of the year." Morgan Stanley: "The three hurdles holding back stocks are gone, says Morgan Stanley. Here’s where to put your money next." Seeking Alpha: "S&P 500 headed for a fourth straight year of double-digit earnings growth." The counterweight is Reuters: "Another record wave of borrowing could shake global markets in 2027."
+Monday's tape hinted at tech losing steam. QQQ was flat at +0.03% while SPY, DIA and IWM all closed higher.
 
-Inside the gapper list the AI trade split Friday. MU -6.44% and SNDK -4.39% after Thursday's pops. IREN +7.46% on the same Blue Owl financing headline as Thursday. Consumer names went both ways on earnings: CCL +6.51% with a dividend increase and Q4 results, NKE -6.73% with a hiring freeze, travel cuts, and "Analysts Adjust Nike Price Targets Following Quarterly Results." CMCSA +4.27% on two target raises.
+The backdrop is mixed. MarketWatch on Citi: "Why Citi says stocks have room to breathe right now, yet are missing a crucial spark," with earnings revisions slowing markedly in the last quarter. WSJ: "Credit Markets Lack of Enthusiasm Worries Stock Investors." The bull case comes from Tom Lee: "Why history suggests the S&P 500 can reach 8,500 by May, according to Tom Lee."
 
-The microcap end of the list is mostly reverse-split names, fresh listings and SPACs. That's not a theme, it's noise.
+Inside the gapper list, the two automakers moved up together Monday, STLA +7.64% and F +5.31%. Neither headline set gives a clean reason. IREN gave back 4.83% after Friday's gain. VKTX lost 27.72% after an AbbVie licensing deal. The rest is microcaps, SPACs and reverse-split names. That's noise, not a theme.
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Thursday). These read as Friday's close, not this morning's futures:
+ETF proxy levels from the scan vs each one's `prev_close` (Friday). These read as Monday's close, not this morning's futures:
 
-- SPY 727.31 (prev 719.07), +1.15%
-- DIA 495.35 (prev 490.04), +1.08%
-- QQQ 677.8 (prev 667.54), +1.54%
-- IWM 266.77 (prev 264.9), +0.71%
+- SPY 731.55 (prev 727.31), +0.58%
+- DIA 497.3 (prev 495.35), +0.39%
+- QQQ 677.97 (prev 677.8), +0.03%
+- IWM 267.59 (prev 266.77), +0.31%
 
 VIX, 10Y, 3M, WTI and the dollar all came back null. No breadth data in the packet. No intraday levels for any gapper.
 
-What the packet does have: MU (806.55) is barely above its 200-day (802.33) after Friday's drop, down from 862.03. That's the level to watch on the AI trade. CSCO (130.98) is well above its 200-day (105.57). CCL (31.25) is above its 200-day (26.82). CMCSA (26.62) is just above its 200-day (25.2). BB (12.72) is above its 200-day (7.89). IREN (14.185) is still far under its 200-day (39.02). NKE (31.76) is under its 200-day (41.47). RIG (4.89) is under its 200-day (5.76). SNDK's 200-day is still broken and shouldn't be used.
+All five large-cap gappers are under their 200-day: F 12.49 vs 13.03, VKTX 28.03 vs 32.42, ONDS 5.155 vs 7.95, STLA 3.10 vs 5.71, IREN 13.50 vs 38.90. F is the closest to getting it back.
 
 ## Economic Data, Rates and the Fed
 
-The packet's econ calendar (USD, high impact only) lists no releases for today, 2026-12-21, and none for tomorrow, 2026-12-22. The `note` field is empty, so the packet doesn't say whether the feed failed. Treat that as "nothing listed," not as confirmed quiet.
+Nothing listed for today, 2026-12-22, on the packet's calendar (USD, high impact only). The feed loaded fine this run.
 
-Rates data (10Y, 3M) is null. The only Fed read in the packet is the Morgan Stanley piece's summary: "The bond market has worked out before the Federal Reserve that it’s probably tightened enough already."
+Tomorrow is the one that counts. Core PCE and Final GDP both land at 8:30 AM ET, details below. Core PCE is forecast to cool to 0.2% from 0.3%.
+
+Rates data (10Y, 3M) is null and there are no Fed headlines in the packet, so there's no rates read today.
 
 ## Coming Up
 
-- **Tomorrow's events:** No high-impact USD releases on the calendar for 2026-12-22.
-- **Earnings:** `next_earnings_date` is null for all 20 gappers. CMCSA's set has "Comcast Announces Fourth Quarter and Full Year 2026 Earnings Conference Call," but the packet doesn't give the date.
+- **Tomorrow's events (Wednesday, 2026-12-23):**
+  - 8:30 AM ET: Core PCE Price Index m/m, forecast 0.2%, previous 0.3%
+  - 8:30 AM ET: Final GDP q/q, forecast 4.3%, previous 4.3%
+- **Earnings:** `next_earnings_date` is null for all 20 gappers. Nothing to list.
 
 ## Skips and Traps
 
-**No catalyst, skip:** GENVR has `catalyst_found: false`.
+**No catalyst, skip:** SVAQU, LNOK, ASTG, ASTT and NBCM all have `catalyst_found: false`.
 
 **Up on bad news, trap:**
 
-- **CABO** +50.60%: the set includes "Cable One Prepares for Potential Chapter 11 Filing Amid Legal and Debt Challenges," "Cable One Sets Special Payment Date for Skipped Interest on Senior Notes," and "CoBank Issues Statement Regarding Litigation with Cable One." A stock at $3.78 with a 200-day at 41.23 popping on a bankruptcy-watch name is a squeeze, not a story.
-- **JUNS** +219.68%: the lead headline pairs an acquisition with an "$80 Million Private Placement" against a $4.2M market cap. That's heavy dilution. The set also has a "1-for-75 Reverse Stock Split" and a "$2.0 Million Registered Direct Offering."
-- **FXHO** +40.23%: the set is a ticker change, two reverse splits ("10-for-1" and "1-for-5") and a "$1.2 Million Registered Direct Offering." 40-share 20-day average volume. Untradeable.
-- **CSCO** +4.57%: the first headline is an active exploitation warning on Cisco firewalls. The dividend increase and AI consortium are also in the set, but it's under the prior high and too small a gap for swing anyway.
+- **STLA** +7.64%: the set has "JPMorgan Downgrades Stellantis to Underweight," "Stellantis Denies Capital Increase Rumors," "Stellantis Recalls 87,793 Vehicles in the US Over Safety Defects," and an Italian government summons. A bounce to $3.10 with a 200-day at 5.71 on that news isn't one to chase.
+- **F** +5.31%: wrongful death lawsuits and "Ford Issues Recalls for Over 344,000 Mustang Vehicles." Nothing in the set explains a 5% pop.
+- **CURX** +34.82%: a "1-for-20 Reverse Stock Split" and "Wolf Haldenstein Announces Investigation into Curanex Pharmaceuticals." $8.1M cap, 291-share average volume.
 
 **Other skips:**
 
-- **EUDA** +69.26%: awards and a "1-for-20 Reverse Stock Split." Nothing explains the move. $7.4M cap, 841-share average.
-- **NWCL**, **LIS**, **NTH**: fresh listings with no market cap in the packet. LIS's set has the IPO pricing and completion. NTH's set has two headlines about Nord Precious Metals, a different company.
-- **GSHR** +40.58%: a SPAC. The set has "Gesher Acquisition Corp. II Holds Near $10 as SPAC Deadline Approaches." A $15 print on a 962-share average volume isn't a real move.
-- **ZDGE** +46.83%: Q1 results are the catalyst, but the $1.6M cap and 2,493-share average make it untradeable.
-- **NBTX** -39.12%: down-gapper. The set has "Nanobiotix Provides Operational Update on JNJ-1900 Clinical Development Program" next to a $21M royalty tranche and an FDA Fast Track. No long setup here.
-- **BB**: the best of the near-misses, see Swing Watchlist. Fails the prior high.
-- **IREN**, **RIG**: the same headlines as Thursday's packet (Blue Owl's $2.4B financing; "Transocean Secures $2 Billion in New Drilling Contracts and Reduces Debt"). Both under prior highs and under 200-days.
-- **CCL**: Q4 results and a dividend increase are real, but under the prior high and the gap is under 8%.
-- **CMCSA**: Goldman to $27 from $23 and Morgan Stanley to $30 from $27 are real, but the set also has "Comcast Insider Executes Share Sale." Under the prior high.
-- **NKE**, **MU**, **SNDK**: down-gappers. NKE on earnings and expense cuts, MU reversing after earnings with "Wells Fargo Downgrades Micron Technology to Equalweight" in the set, SNDK with target cuts from Wells Fargo and Bernstein.
+- **CSBR** +94.07%: the Ipsen licensing deal and Q2 results are real news, but the cap is $186.9M, average volume is 9,436 shares, and it finished far off the high (13.10 vs 17.98).
+- **DGNX** +67.19%: the set has a "10-for-1 Share Consolidation" and an acquisition approval. $277.6M cap, 3,852-share average, 9.53 vs a 12.79 prior high.
+- **DPU** +52.69%: the data doesn't line up. Price is 29.01, but the prior high and prior close are both 0.39. Don't trust the gap.
+- **SVAQU** +63.73%: same kind of problem on top of no catalyst. Price is 23.97 vs a prior close of 10.67, on a 20-share average volume.
+- **EUDA** +46.68%: awards and a "1-for-20 Reverse Stock Split." Nothing explains the move. $10.8M cap, 970-share average.
+- **JOB** +33.82%: see Swing Watchlist. 166-share average volume makes it untradeable.
+- **ONDS** +9.68%: a real contract, but under the prior high and the 200-day. The set also has "Aston Martin Aramco Formula One Team Terminates Sponsorship with Ondas" and the share sale filing.
+- **VKTX** -27.72%: down-gapper. The set has "Viking Therapeutics Reports Renewed Takeover Interest" and an insider sale next to the AbbVie headline. No long setup here.
+- **IREN** -4.83%: down-gapper, still leading with the same Blue Owl financing headline as Monday's report.
+- **YAAS**, **RPGL**: down-gappers with ugly sets. YAAS has a trading halt and a 1-for-6 consolidation. RPGL has a Nasdaq late-filing notice and multiple reverse splits.
+- **SVAQ**, **GSHR**: SPACs, both down. GSHR is giving back the odd $15 print from Monday's report.
 
 ## Where the Two Brains Landed
 
