@@ -1,43 +1,45 @@
-# Premarket Report: December 23, 2026
+# Premarket Report: December 24, 2026
 
 *Single-brain pass: Claude only. Second brain not wired in yet.*
 
 > Rules pick the watchlist. The AI judges the quality of the setups. This is not financial advice.
 
-**Read this first: for the large caps, the gaps are Tuesday's move, not this morning's.** The packet says "Scan run 2026-12-23 07:16 EST (premarket)." But `price` equals `prior_close` to the penny for all six large-cap gappers (ONDS 4.70, IREN 12.33, SNDK 86.36, IBIT 26.61, NVDA 134.91, INTC 56.87). The index proxies' `prev_close` values (SPY 731.55, QQQ 677.97), ONDS (5.155) and IREN (13.50) match the prices in Tuesday's report, which were Monday's closes. So the gap column is Tuesday's close vs Monday's close, and the "above yesterday's high" check is comparing Tuesday's close to Tuesday's high. There are no live premarket prices for these names below.
+**Short day.** MarketWatch: "The U.S. stock market will close early at 1 p.m. ET on Thursday, and stay closed Friday for Christmas Day." The day-trading plan's normal clock (entries until 3:30pm, flat by 3:51pm) doesn't work today. Anything opened has to be closed before 1:00pm ET, or it's held over a three-day break.
 
-**Data gaps.** The scan logged 99 requests that failed even after retries. Yahoo was rate-limited and its news host was blocked by the network proxy, so ticker headlines come almost entirely from Alpaca news (via fiscal.ai, no timestamps). Intraday data is `unavailable` for all 20 gappers, so VWAP, HOD, LOD and premarket high are null across the board. `today_open`, `premarket_volume` and `next_earnings_date` are null for all 20. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for BIII.U, ZECX, BUYO, KF, SVAQU, AXTU, AXTX, AXTL and AXTQ. `rvol` only exists for the six large caps, and those readings (17x to 35x) look inflated: the average volume comes from the IEX feed, which the packet notes is only a subset of the full tape.
+**The gaps on the active names are Wednesday's move, not this morning's.** The packet says "Scan run 2026-12-24 07:07 EST (premarket)." But `price` equals `prior_close` to the penny for all 10 names that came from the most-actives list (ANT, ANTD, ANDD, NUAI, NVDL, NVD, UUUU, WULF, NVDA, BMNR). The ETF proxies' `prev_close` values (SPY 728.62, QQQ 669.15) match the levels in yesterday's report, which were Tuesday's closes. So the gap column is Wednesday's close vs Tuesday's close, and the "above yesterday's high" check compares Wednesday's close to Wednesday's high. There are no live premarket prices for these names below.
+
+**Data gaps.** The scan logged 86 requests that failed even after retries. Yahoo was rate-limited and its news host was blocked by the network proxy, so ticker headlines come from Alpaca news (labelled fiscal.ai, no dates in the packet, so some may be old). Intraday data is `unavailable` for all 20 gappers: VWAP, HOD, LOD and premarket high are all null. `today_open`, `premarket_volume` and `next_earnings_date` are null for all 20 too. VIX, 10Y, 3M, WTI and the dollar are null. Index levels are ETF proxies (SPY, DIA, QQQ, IWM). Market cap is null for 12 names: TMKR, SNOU, MNGB, TXXH, APHU, DPU, STK, ANTD, ANDD, ANT, NVDL and NVD. `rvol` only exists for the 10 most-actives names, and the readings (11x to 308x) look inflated: the average volume appears to come from the IEX feed, which is only a subset of the full tape.
 
 ## Summary
 
-- **The tape in one line:** Tuesday was a tech-led selloff, QQQ -1.3%, IWM -0.75%, SPY -0.4%, DIA flat at -0.03% (ETF proxies, Tuesday vs Monday). This morning's headlines conflict: "Markets Fall on New US Chip Legislation" (Bloomberg) against "Most Asian markets advance as Trump weighs chip bill veto" (Yahoo Finance). No futures numbers in the packet.
-- **The catch we're watching:** The chip-export bill. MarketWatch: "Trump warns a unanimous chip-export bill could spark a ‘large-scale trade war.’ Here’s how he could still derail it." A veto headline could move chips either way, fast. Core PCE and Final GDP also hit at 8:30 AM ET, before the open.
+- **The tape in one line:** Wednesday was a tech-led bounce: QQQ +1.2%, SPY +0.8%, DIA +0.61%, IWM +0.46% (ETF proxies, Wednesday vs Tuesday). No futures numbers in the packet, so there's no read on this morning.
+- **The catch we're watching:** The calendar. It's a half day into a long weekend, with no high-impact US data. MarketWatch also flags the seasonal angle: "The Santa Claus rally starts today. Can it snap a historic S&P 500 holiday losing streak?"
 - **Two-brain verdict:** Single-brain run, no second opinion.
 
 ## Pre-Market Gappers
 
-All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Tuesday vs Monday for the large caps (see the warning above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
+All 20 gappers in the packet. Gap % is `price` vs `prev_close`, which reflects Wednesday vs Tuesday for the most-actives names (see above). Market cap in parentheses. The headline is the first one the packet lists for each ticker.
 
-- **SIF** +47.16% ($199.4M, SEC-derived): "SIFCO Industries, Inc. Agrees to Acquisition by Arcline Investment Management"
-- **DFSC** +41.84% ($4.5M, SEC-derived): "DEFSEC Technologies Inc. Reports Fiscal 2026 Financial Results"
-- **BIII.U** -40.06% (cap null): "Black Spade Acquisition III Co and Astrum Amend Merger Agreement"
-- **NCI** +36.96% ($100.6M, SEC-derived): "NTG Clarity Reports Q3 2026 Financial and Operating Results" (wrong company, see Skips and Traps)
-- **ZECX** +36.42% (cap null): no headline in the packet (`catalyst_found: false`)
-- **BUYO** -34.2% (cap null): no headline in the packet (`catalyst_found: false`)
-- **KF** -31.93% (cap null): no headline in the packet (`catalyst_found: false`)
-- **SVAQU** -30.87% (cap null): no headline in the packet (`catalyst_found: false`)
-- **AXTU** -30.7% (cap null): no headline in the packet (`catalyst_found: false`)
-- **AXTX** -30.51% (cap null): no headline in the packet (`catalyst_found: false`)
-- **AXTL** -30.37% (cap null): no headline in the packet (`catalyst_found: false`)
-- **AXTQ** +30.14% (cap null): no headline in the packet (`catalyst_found: false`)
-- **AOMC** +29.6% ($20.7M, SEC-derived): "American Ocean Minerals Corporation and Odyssey Marine Exploration Complete Merger"
-- **RETO** -28.83% ($205.7M, SEC-derived): "ReTo Eco-Solutions, Inc. Announces Share Consolidation"
-- **ONDS** -8.83% ($2.68B, SEC-derived): "Ondas Subsidiary Dzyne Technologies Awarded $500 Million U.S. Army Contract"
-- **IREN** -8.67% ($4.41B, SEC-derived): "Blue Owl Managed Funds Lead $2.4 Billion AI Factory Financing for IREN"
-- **SNDK** -5.97% ($12.29B, SEC-derived): "Sandisk Corporation Shares Decline Following New U.S. Export Restrictions"
-- **IBIT** +5.39% ($38.16B, SEC-derived): no headline in the packet (`catalyst_found: false`)
-- **NVDA** -4.62% ($3.24T, SEC-derived): "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027"
-- **INTC** -4.02% ($302.26B, SEC-derived): "Intel Secures $20 Billion in AI Chip Purchase Commitments from Chinese Tech Giants"
+- **TMKR** +137.69% (cap null): no headline in the packet (`catalyst_found: false`)
+- **SNOU** -47.58% (cap null): no headline in the packet (`catalyst_found: false`)
+- **MNGB** -40.14% (cap null): no headline in the packet (`catalyst_found: false`)
+- **CLRO** +37.03% ($14.6M, SEC-derived): no headline in the packet (`catalyst_found: false`)
+- **TXXH** -31.68% (cap null): no headline in the packet (`catalyst_found: false`)
+- **ATYR** +26.57% ($12.9M, SEC-derived): "aTyr Pharma Announces Plans to Submit IND Application for Phase 1 Study of ATYR2810 in Osteosarcoma"
+- **APHU** -24.91% (cap null): no headline in the packet (`catalyst_found: false`)
+- **DPU** -24.78% (cap null): "Nexpu Subsidiary Enters into AI Software Development Agreement"
+- **NCT** +24.12% ($236.1M, SEC-derived): "Intercont (Cayman) Limited Announces 8-for-1 Reverse Share Split"
+- **STK** -23.83% (cap null): "Silverstock Metals Inc. Announces Upcoming Meeting Date"
+- **ANTD** -21.87% (cap null): no headline in the packet (`catalyst_found: false`)
+- **ANDD** -20.69% (cap null): no headline in the packet (`catalyst_found: false`)
+- **NUAI** +11.94% ($804.1M, SEC-derived): "New Era Energy & Digital, Inc. Executes 15-Year Powered Land Lease for TCDC Campus"
+- **ANT** +11.13% (cap null): "Anthropic Pressured by SEC to Adopt "Super Intelligence" Terminology in IPO Filing"
+- **NVDL** +8.95% (cap null): no headline in the packet (`catalyst_found: false`)
+- **NVD** -8.51% (cap null): no headline in the packet (`catalyst_found: false`)
+- **UUUU** +7.06% ($1.73B, SEC-derived): "Energy Fuels Secures Additional Australian Monazite Supply"
+- **WULF** +5.39% ($5.25B, SEC-derived): "UBS Analyst Adjusts TeraWulf Price Target"
+- **NVDA** +4.32% ($3.38T, SEC-derived): "NVIDIA Chips Involved in Singapore Criminal Proceeds Case"
+- **BMNR** +4.0% ($8.30B, SEC-derived): "Bitmine Immersion Technologies Announces Ex-Dividend Date for Series A Cumulative Preferred Stock"
 
 ## Day Trading Watchlist
 
@@ -45,11 +47,14 @@ The bar is Trend Join Long: gap > 3%, price > $3, market cap > $1B, premarket RV
 
 No names cleared the day-trading bar today. Every gapper is `day_eligible: false`.
 
-One near-miss:
+Four near-misses. Each clears gap, price, cap and RVOL as reported, and misses only on yesterday's high:
 
-- **IBIT** 26.61 vs a 26.62 prior-day high (gap +5.39%, rvol 16.87). It clears gap, price, cap and RVOL, and misses by a penny. Price here is Tuesday's close and the prior-day high is Tuesday's high, so on stale prices this check can't really pass. It also has `catalyst_found: false`, so it would have been a skip even with the break.
+- **WULF** 10.47 vs a 10.51 high (4 cents short)
+- **BMNR** 13.25 vs a 13.31 high (6 cents short)
+- **NVDA** 140.74 vs a 141.13 high (39 cents short)
+- **UUUU** 6.52 vs a 7.00 high (48 cents short, well off the high)
 
-The other five large caps are all down, so a long setup never starts. With intraday levels null across the board, there's no premarket high, HOD or VWAP to build a plan from anyway.
+These are Wednesday's closes against Wednesday's highs, so the check can't really pass on stale prices. A live quote above those highs would change the answer on that one rule. There's still no premarket high, HOD or VWAP in the packet to build a plan from, and only half a session to work it.
 
 ## Swing Watchlist
 
@@ -57,73 +62,69 @@ The bar is: gap >= 8%, price > $3, open above yesterday's high, open above the 2
 
 No names cleared the swing bar today. Every gapper is `swing_eligible: false`.
 
-No real near-misses either. Nothing gapping up 8% or more has a known market cap anywhere near $800M. The largest is SIF at $199.4M, and it's a buyout target sitting just under its prior high (31.89 vs 31.95).
+Two near-misses:
+
+- **NUAI** 5.72, +11.94%: above its 200-day (4.76), with a 15-year powered land lease headline, but well under Wednesday's 6.44 high. The $804.1M cap only just clears the $800M floor. Under $2B, it would be an automatic 🔴 even if it qualified.
+- **ANT** 152.91, +11.13%: above its 200-day (117.05) and 13 cents under Wednesday's 153.04 high. Market cap is null, so the flag can't come back true either way. The two lead headlines are also bad news (see Skips and Traps).
 
 ## Market Trends of the Day
 
-Chips are still the story. Tuesday's damage shows up right in the gapper list: SNDK -5.97%, NVDA -4.62%, INTC -4.02%. SNDK's lead headline ties it straight to export restrictions. The next swing factor is the White House, with Trump warning about a trade war and weighing a veto.
+Chips and AI bounced. NVDA gained 4.32% and QQQ led the index proxies at +1.2%. The NVDA headlines don't explain it cleanly: the set runs from a Singapore criminal proceeds case to "SpaceX to Acquire $250 Billion in NVIDIA Chips in 2027." The packet has nothing new on the chip-export bill that drove yesterday's report.
 
-It wasn't a full market washout. DIA barely moved while QQQ lost 1.3%. MarketWatch makes the same point: "The S&P 500 winning streak was snapped. Here’s why 309 stocks tell a different story."
+AI power and data center names joined in, with NUAI up 11.94% and WULF up 5.39%. ANT was the biggest large-volume mover at +11.13%.
 
-AI infrastructure took it too. IREN fell another 8.67% after Monday's drop. The backdrop there is power: "Largest U.S. grid operator misses power target again as AI demand outpaces new supply 2-to-1," with PJM's capacity auction for 2029 to 2030 coming in 16.3 gigawatts below target.
+BMNR rose 4.0%, with its headlines all about its ETH holdings, its preferred stock and an institutional alliance. No crypto prices in the packet to pair with it. UUUU's 7.06% gain comes with a run of rare earth headlines, including "German Government Considers Equity Investment in Energy Fuels Inc."
 
-Bitcoin went the other way, with IBIT up 5.39%. The packet has no headline explaining it.
-
-Elsewhere: Reuters, citing the FT, has "US-Iran war triggers profound shift in energy markets, IEA chief tells FT," but WTI is null so there's no oil price to pair with it. CNBC has a cautious one: "Walk, don't run into stock markets right now: Strategist."
+The wider news feed is holiday-thin. The market-relevant pieces are MarketWatch on the Santa Claus rally, on gold and silver ("This bullish set-up for gold and silver has only occurred twice in 27 years. Here’s what could trigger it."), and on tobacco: "Davidoff maker warms to fifth offer from Marlboro owner and partner. Here’s what changed their minds."
 
 ## Technical Signals for Today
 
-ETF proxy levels from the scan vs each one's `prev_close` (Monday). These read as Tuesday's close, not this morning's futures:
+ETF proxy levels vs each one's `prev_close` (Tuesday). These read as Wednesday's close, not this morning's futures:
 
-- SPY 728.62 (prev 731.55), -0.4%
-- DIA 497.15 (prev 497.3), -0.03%
-- QQQ 669.15 (prev 677.97), -1.3%
-- IWM 265.59 (prev 267.59), -0.75%
+- SPY 734.48 (prev 728.62), +0.8%
+- DIA 500.17 (prev 497.15), +0.61%
+- QQQ 677.21 (prev 669.15), +1.2%
+- IWM 266.80 (prev 265.59), +0.46%
 
-VIX, 10Y, 3M, WTI and the dollar all came back null. No breadth figures beyond that MarketWatch headline. No intraday levels for any gapper.
+VIX, 10Y, 3M, WTI and the dollar all came back null. No breadth figures. No intraday levels for any gapper.
 
-All six large-cap gappers are under their 200-day: NVDA 134.91 vs 198.51, INTC 56.87 vs 88.70, IBIT 26.61 vs 39.87, ONDS 4.70 vs 7.93, IREN 12.33 vs 38.77, SNDK 86.36 vs 1228.70. Don't trust that SNDK average. It's so far from the price that the daily history looks broken or unadjusted.
+The bounce is happening below the long-term trend for the day-trade near-misses. All four are under their 200-day: NVDA 140.74 vs 198.29, WULF 10.47 vs 17.38, BMNR 13.25 vs 19.45, UUUU 6.52 vs 13.38. NUAI and ANT are above theirs.
+
+Don't trust the 200-day averages on NVDL (52.54 vs an 11.56 price), DPU (2.28 vs 27.01), ATYR (1.41 vs 5.05) or NCT (2.99 vs 8.85). They're so far from price that the daily history may not be split-adjusted.
 
 ## Economic Data, Rates and the Fed
 
-Two high-impact USD releases today, both before the open. Neither was out when the scan ran:
+Nothing listed for today, Thursday, 2026-12-24 (USD, high impact only).
 
-- 8:30 AM ET: Core PCE Price Index m/m, forecast 0.2%, previous 0.3%
-- 8:30 AM ET: Final GDP q/q, forecast 4.3%, previous 4.3%
-
-Core PCE is the one to watch. The forecast has it cooling a tenth, so a repeat of 0.3% would be a hotter print than expected. GDP is forecast unchanged.
-
-Rates data (10Y, 3M) is null and there's no Fed policy news in the packet, so there's no rates read today.
+Core PCE and Final GDP were due yesterday at 8:30 AM ET. The actual numbers aren't in this packet, so there's no read on how they landed. Rates data (10Y, 3M) is null and there's no Fed policy news beyond a MarketWatch opinion that the Fed "will lean dovish sooner than markets think."
 
 ## Coming Up
 
-- **Tomorrow's events (Thursday, 2026-12-24):** Nothing listed on the packet's calendar (USD, high impact only).
+- **Tomorrow's events (Friday, 2026-12-25):** US stock market closed for Christmas. Nothing on the packet's calendar.
 - **Earnings:** `next_earnings_date` is null for all 20 gappers. Nothing to list.
 
 ## Skips and Traps
 
-**No catalyst, skip:** ZECX, BUYO, KF, SVAQU, AXTU, AXTX, AXTL, AXTQ and IBIT all have `catalyst_found: false`.
+**No catalyst, skip:** TMKR, SNOU, MNGB, CLRO, TXXH, APHU, ANTD, ANDD, NVDL and NVD all have `catalyst_found: false`.
 
-**Wrong-company catalyst, treat as no catalyst:**
-
-- **NCI** +36.96%: the packet flags a catalyst, but the ticker is Neo-Concept International Group Holdings and all five headlines are about NTG Clarity. Nothing here explains the move. 151-share average volume.
+- NVDL (+8.95%) and NVD (-8.51%) moved about twice as much as NVDA, up and down. ANTD and ANDD did roughly the same in reverse against ANT. They look like leveraged or inverse products on those two stocks. That's my read of the numbers, the packet doesn't label them.
+- TMKR's +137.69% has no daily history behind it at all, so there's nothing to check it against. Same for MNGB.
+- SNOU, TXXH and APHU average 276, 138 and 5 shares a day in the scan's data. Those gaps are probably stray prints, not moves.
 
 **Up on bad news, trap:**
 
-- **DFSC** +41.84%: the set has a "9-to-1 Share Consolidation" and a Nasdaq bid price deficiency notice, though it has since regained compliance. The results headline doesn't say if the numbers were good. $4.5M cap, 365-share average volume.
+- **ANT** +11.13%: the top two headlines are SEC pressure over its IPO filing and "Investigation into Anthropic PBC Regarding Automated Safety Monitoring Disclosures." The other three are product and company news. Nothing in the set explains an 11% gain. Disclosure: this report is written by Claude, which Anthropic makes, so weigh my read on this one accordingly.
+- **NCT** +24.12%: two reverse splits (8-for-1 and 25-for-1), a "$200 Million Mixed Shelf Registration" and a $6.32 million public offering. That's a dilution story. 1,471-share average volume.
 
 **Other skips:**
 
-- **SIF** +47.16%: a real catalyst, but it's a buyout. Price is 31.89 vs a 31.84 prior close, so the pop already happened. No deal price in the packet, so there's no way to size what's left. 3,329-share average volume.
-- **AOMC** +29.6%: merger completion is real news, but it's a $20.7M cap with a 1,364-share average, and it's under its prior close (8.80 vs 8.93).
-- **ONDS** -8.83%: gave back most of Monday's gain. The Army contract headline is still on top, and the share sale filing is still in the set.
-- **IREN** -8.67%: down-gapper, leading with the same Blue Owl financing headline for a third report running. Good headlines aren't helping the price.
-- **SNDK** -5.97%: export restrictions plus "Wells Fargo Lowers SanDisk Price Target."
-- **NVDA** -4.62%: the SpaceX headline is huge, and the stock fell anyway. The set also has "S&P Global Ratings Downgrades NVIDIA to 'AA-' with Negative Outlook" and a chip smuggling story.
-- **INTC** -4.02%: the lead headline is $20 billion in commitments from Chinese tech giants. That's an awkward customer list with an export bill on the table.
-- **RETO** -28.83%: share consolidation, a $10 million registered direct offering, and multiple trading halts.
-- **BIII.U** -40.06%: SPAC units with a 28-share average volume. Price is 11.70 vs an 11.86 prior close, so the gap is coming off an odd 19.52 print.
-- **SVAQU** -30.87%: same kind of problem on top of no catalyst. It's giving back Tuesday's odd 23.97 print, on a 5-share average.
+- **WULF** +5.39%: closest to the day-trading bar, but the headlines don't support it. Three are price target changes, and the one with numbers is a cut: "Oppenheimer Adjusts Price Target on TeraWulf to $20 From $25." Another is a zoning fight.
+- **NVDA** +4.32%: mixed headlines, and the lead one is negative. Under yesterday's high.
+- **BMNR** +4.0%: routine holdings updates and a preferred dividend date. Thin reason for a move.
+- **UUUU** +7.06%: the best headline set of the four day-trade near-misses, but it closed 48 cents off its high.
+- **ATYR** +26.57%: plans to file for a Phase 1 trial, not a result. $12.9M cap, 1,204-share average volume, and price is just under its prior close (5.05 vs 5.10).
+- **DPU** -24.78%: price is 27.01 vs a 45.83 prior close, while the gap is measured from 35.91. The two baselines don't agree, so don't lean on the gap figure.
+- **STK** -23.83%: price is 39.09 vs a 39.15 prior close, so the gap is coming off a 51.32 print that doesn't match. The packet has no company name for this ticker, so I can't confirm the Silverstock Metals headlines belong to it.
 
 ## Where the Two Brains Landed
 
